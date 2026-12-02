@@ -1,0 +1,2789 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>你是复联5里的哪个英雄？| 8 维人格频谱</title>
+<meta name="description" content="30 道情境题，8 维人格频谱，匹配 46 位复仇者、X 战警、神奇四侠、银河护卫队与反派。你是哪一个？">
+<meta name="theme-color" content="#07050d">
+<meta property="og:title" content="你是复联5里的哪个英雄？">
+<meta property="og:description" content="30 题 · 8 维 · 46 位角色。测出你的核心力量与宿敌。">
+<style>
+/* ============ 复联5 · 人格频谱 ============ */
+:root {
+  --bg: #07050d;
+  --bg2: #0d0818;
+  --ink: #f4eefc;
+  --muted: #9a90b5;
+  --dim: #6f6588;
+  --line: rgba(255, 255, 255, 0.09);
+  --line2: rgba(255, 255, 255, 0.16);
+  --card: rgba(255, 255, 255, 0.045);
+  --card2: rgba(255, 255, 255, 0.07);
+  --red: #ff2e4d;
+  --purple: #8b5cf6;
+  --gold: #ffce5c;
+  --cyan: #4dd6ff;
+  --green: #a3e635;
+  --accent: #ff2e4d;
+  --accent2: #8b5cf6;
+  --maxw: 480px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --display: "Arial Black", "Impact", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { background: var(--bg); }
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  min-height: 100dvh;
+}
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+a { color: inherit; }
+
+/* 背景氛围 */
+body::before {
+  content: "";
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(60% 45% at 50% -8%, rgba(139, 92, 246, 0.22), transparent 70%),
+    radial-gradient(45% 35% at 100% 18%, rgba(255, 46, 77, 0.13), transparent 70%),
+    radial-gradient(55% 45% at 0% 80%, rgba(77, 214, 255, 0.08), transparent 70%),
+    linear-gradient(180deg, #07050d 0%, #0a0614 45%, #07050d 100%);
+}
+body::after {
+  content: "";
+  position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.32;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.028) 0 1px, transparent 1px 3px);
+  mix-blend-mode: overlay;
+}
+.grain {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='.55'/></svg>");
+}
+
+.app { position: relative; z-index: 2; width: 100%; max-width: var(--maxw); margin: 0 auto; min-height: 100dvh; padding: 0 20px calc(30px + var(--safe-b)); }
+.screen { display: flex; flex-direction: column; min-height: 100dvh; padding-top: 14px; animation: screenIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+@keyframes screenIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+@keyframes pulseGlow { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+@keyframes scan { from { top: -12%; } to { top: 100%; } }
+@keyframes radarIn { from { transform: scale(0.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes drawRing { from { stroke-dashoffset: 320; } to { stroke-dashoffset: var(--off); } }
+@keyframes blink { 0%, 90%, 100% { opacity: 1; } 93% { opacity: 0.2; } }
+
+/* 通用 */
+.mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+.kicker { font-family: ui-monospace, Menlo, monospace; font-size: 10px; letter-spacing: 0.24em; color: var(--muted); text-transform: uppercase; }
+.muted { color: var(--muted); }
+.dim { color: var(--dim); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  border-radius: 14px; padding: 16px 20px; font-size: 16px; font-weight: 800;
+  letter-spacing: 0.02em; position: relative; overflow: hidden;
+  transition: transform 0.12s ease, filter 0.2s ease;
+}
+.btn:active { transform: scale(0.975); }
+.btn-primary {
+  color: #fff; background: linear-gradient(100deg, var(--accent), var(--accent2));
+  box-shadow: 0 10px 34px -8px color-mix(in srgb, var(--accent) 65%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+.btn-primary::after {
+  content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.28) 46%, transparent 58%);
+  transform: translateX(-120%); transition: transform .7s ease;
+}
+.btn-primary:hover::after { transform: translateX(120%); }
+.btn-ghost { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line2); color: var(--ink); }
+.btn-block { width: 100%; }
+.btn-sm { padding: 12px 14px; border-radius: 12px; font-size: 13px; }
+.row { display: flex; gap: 10px; align-items: center; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em; border: 1px solid var(--line2);
+  background: rgba(255, 255, 255, 0.05); color: var(--ink);
+}
+.chip-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+
+/* ============ 首页 ============ */
+.home { padding-top: 18px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 9px; }
+.brand-mark { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid var(--line2); border-radius: 8px; background: rgba(255,255,255,.04); }
+.brand-txt { font-family: var(--display); font-size: 11px; letter-spacing: 0.16em; line-height: 1.2; }
+.brand-txt small { display: block; font-family: ui-monospace, monospace; font-size: 8px; letter-spacing: 0.2em; color: var(--dim); font-weight: 400; }
+.top-note { font-family: ui-monospace, monospace; font-size: 9px; letter-spacing: 0.14em; color: var(--dim); text-align: right; line-height: 1.5; }
+
+.hero { padding-top: 34px; position: relative; }
+.hero .kicker { color: var(--red); text-shadow: 0 0 20px rgba(255, 46, 77, 0.5); }
+.hero h1 {
+  font-family: var(--display); font-size: clamp(46px, 14.4vw, 60px); line-height: 1.0;
+  letter-spacing: -0.045em; margin: 14px 0 0; font-weight: 900;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.5);
+}
+.hero h1 .grad {
+  background: linear-gradient(96deg, #ff4d63, #c084fc 55%, #4dd6ff);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 24px rgba(192, 132, 252, 0.35));
+}
+.hero h1 .solid { color: #fff; text-shadow: 0 0 40px rgba(255, 46, 77, 0.42), 0 0 100px rgba(139, 92, 246, 0.22); }
+.hero h1 .q { color: var(--red); text-shadow: 0 0 30px rgba(255, 46, 77, 0.6); }
+.hero .lede { margin-top: 18px; font-size: 14px; color: #c9c0dd; max-width: 330px; line-height: 1.75; }
+.hero .lede b { color: #fff; }
+.hero .lede em { font-style: normal; color: var(--gold); }
+
+.doom-bg {
+  position: absolute; right: -30px; top: 6px; font-family: var(--display); font-size: 92px;
+  line-height: 0.8; color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, 0.06);
+  writing-mode: vertical-rl; letter-spacing: 0.03em; pointer-events: none; z-index: -1; user-select: none;
+}
+
+/* 精灵秀 */
+.showcase { margin-top: 26px; position: relative; }
+.showcase::before, .showcase::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 44px; z-index: 3; pointer-events: none;
+}
+.showcase::before { left: -1px; background: linear-gradient(90deg, var(--bg), transparent); }
+.showcase::after { right: -1px; background: linear-gradient(270deg, var(--bg), transparent); }
+.marquee { display: flex; gap: 10px; overflow: hidden; padding: 8px 0 6px; }
+.marquee-track { display: flex; gap: 10px; animation: none; }
+.idle-track { animation: marquee 36s linear infinite; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.sprite-cell {
+  flex: 0 0 auto; width: 66px; height: 74px; border-radius: 12px; display: grid; place-items: center;
+  background: linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.015));
+  border: 1px solid var(--line); position: relative; overflow: hidden;
+}
+.sprite-cell::after { content: ""; position: absolute; inset: auto 0 0; height: 50%; background: linear-gradient(0deg, rgba(139,92,246,.12), transparent); }
+.sprite-cell canvas { width: 56px; height: 56px; image-rendering: pixelated; position: relative; z-index: 1; }
+
+.hero-cta { margin-top: 26px; }
+.hero-cta .btn { width: 100%; font-size: 17px; padding: 18px; }
+.cta-sub { display: flex; justify-content: center; gap: 14px; margin-top: 10px; font-size: 11px; color: var(--dim); font-family: ui-monospace, monospace; letter-spacing: 0.06em; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 22px; }
+.stat { border: 1px solid var(--line); border-radius: 12px; padding: 11px 10px; background: rgba(255,255,255,.025); }
+.stat b { display: block; font-family: var(--display); font-size: 22px; line-height: 1; letter-spacing: -0.03em; }
+.stat span { display: block; margin-top: 5px; font-size: 10px; color: var(--dim); letter-spacing: 0.06em; }
+
+.spectrum { margin-top: 12px; border: 1px solid var(--line); border-radius: 14px; padding: 12px 13px 13px; background: rgba(255,255,255,.022); }
+.spec-head { display: flex; justify-content: space-between; font-family: ui-monospace, monospace; font-size: 8px; letter-spacing: .14em; color: var(--dim); }
+.axes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px 6px; margin-top: 11px; }
+.axis b { display: block; font-size: 11.5px; font-weight: 800; letter-spacing: .02em; }
+.axis span { display: block; font-family: ui-monospace, monospace; font-size: 7px; letter-spacing: .08em; color: var(--dim); margin-top: 1px; }
+.axis::before { content: ""; display: block; height: 2px; width: 100%; margin-bottom: 6px; border-radius: 2px; background: linear-gradient(90deg, var(--red), var(--purple), var(--cyan)); opacity: .55; }
+.axis:nth-child(2)::before { opacity: .35; }
+.axis:nth-child(3)::before { opacity: .25; }
+.axis:nth-child(4)::before { opacity: .42; }
+
+.flow { margin-top: 16px; border-top: 1px solid var(--line); }
+.flow-item { display: flex; gap: 13px; padding: 13px 2px; border-bottom: 1px solid var(--line); align-items: flex-start; }
+.flow-item > b { flex: 0 0 auto; font-family: var(--display); font-size: 12px; letter-spacing: 0; color: var(--red); padding-top: 2px; width: 22px; }
+.flow-item strong { display: block; font-size: 13px; font-weight: 800; }
+.flow-item p { font-size: 11px; line-height: 1.65; color: var(--muted); margin-top: 3px; }
+
+.quote-block {
+  margin: 22px 0 6px; padding: 0 10px; font-size: 20px; line-height: 1.6; font-weight: 800;
+  letter-spacing: -0.01em; text-align: center;
+  background: linear-gradient(100deg, #ff8fa3, #c9a3ff 55%, #8fe3ff);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 22px rgba(139, 92, 246, .25));
+}
+.home-foot { margin-top: auto; padding-top: 26px; }
+.home-foot .rule { height: 1px; background: linear-gradient(90deg, transparent, var(--line2), transparent); margin-bottom: 14px; }
+.home-foot p { font-size: 10.5px; color: var(--dim); line-height: 1.7; text-align: center; }
+.home-actions { display: flex; gap: 10px; margin-top: 12px; }
+.home-actions .btn { flex: 1; }
+
+/* ============ 答题 ============ */
+.quiz-head { position: sticky; top: 0; z-index: 20; padding: 10px 0 14px; background: linear-gradient(180deg, rgba(7,5,13,.96) 60%, rgba(7,5,13,0)); backdrop-filter: blur(8px); }
+.quiz { position: relative; overflow: hidden; }
+.qmark {
+  position: absolute; right: -14px; bottom: 18px; z-index: 0; pointer-events: none; user-select: none;
+  font-family: var(--display); font-size: 190px; line-height: .8; letter-spacing: -.07em;
+  color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.05); opacity: .9;
+}
+.qbody { position: relative; z-index: 1; }
+.quiz-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.icon-btn { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); display: grid; place-items: center; background: rgba(255,255,255,.03); }
+.icon-btn:disabled { opacity: 0.32; }
+.qcount { font-family: ui-monospace, monospace; font-size: 11px; letter-spacing: .1em; color: var(--muted); }
+.qcount b { color: var(--ink); font-size: 14px; }
+.progress { margin-top: 12px; height: 3px; border-radius: 4px; background: rgba(255,255,255,.08); overflow: hidden; }
+.progress i { display: block; height: 100%; width: 0; border-radius: 4px; background: linear-gradient(90deg, var(--accent), var(--purple), var(--cyan)); transition: width .4s cubic-bezier(.2,.8,.2,1); box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 60%, transparent); }
+
+.qbody { flex: 1; display: flex; flex-direction: column; padding-top: 8px; }
+.qtag { display: inline-flex; align-self: flex-start; align-items: center; gap: 7px; font-family: ui-monospace, monospace; font-size: 10px; letter-spacing: .16em; color: var(--accent); padding: 5px 9px; border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.qtag::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+.qtext { margin-top: 18px; font-size: clamp(23px, 6.2vw, 27px); line-height: 1.42; font-weight: 800; letter-spacing: -0.02em; min-height: 3.2em; text-wrap: pretty; }
+.qtext .hl { color: var(--gold); }
+.opts { display: flex; flex-direction: column; justify-content: flex-start; gap: 12px; margin-top: 24px; flex: 1; }
+.opt {
+  display: flex; gap: 12px; align-items: flex-start; text-align: left; width: 100%; min-height: 62px;
+  padding: 14px 14px; border-radius: 14px; border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.02));
+  transition: border-color .18s, background .18s, transform .12s;
+  position: relative; overflow: hidden;
+}
+.opt:hover { border-color: rgba(255,255,255,.24); background: rgba(255,255,255,.06); }
+.opt:active { transform: scale(.99); }
+.opt .key {
+  flex: 0 0 auto; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 8px;
+  font-family: var(--display); font-size: 12px; letter-spacing: 0; color: var(--muted);
+  background: rgba(255,255,255,.06); border: 1px solid var(--line2); margin-top: 1px;
+}
+.opt .txt { font-size: 14.5px; line-height: 1.62; color: #ded6ee; }
+.opt.sel { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, rgba(255,255,255,.03)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent), 0 8px 30px -12px var(--accent); }
+.opt.sel .key { background: var(--accent); color: #fff; border-color: transparent; box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 70%, transparent); }
+.opt.sel .txt { color: #fff; }
+.opt.sel::after { content: ""; position: absolute; right: 14px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+.qfoot { margin-top: auto; padding-top: 18px; display: flex; justify-content: space-between; align-items: center; font-size: 10px; color: var(--dim); font-family: ui-monospace, monospace; letter-spacing: .08em; }
+
+/* ============ 分析 ============ */
+.analyze { justify-content: center; align-items: center; text-align: center; position: relative; overflow: hidden; }
+.scan-stage { position: relative; width: 240px; height: 240px; margin: 0 auto 30px; }
+.scan-ring { position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(139,92,246,.35); }
+.scan-ring:nth-child(2) { inset: 22px; border-color: rgba(255,46,77,.28); animation: spinSlow 9s linear infinite; border-style: dashed; }
+.scan-ring:nth-child(3) { inset: 46px; border-color: rgba(77,214,255,.24); animation: spinSlow 6s linear infinite reverse; }
+.scan-core { position: absolute; inset: 62px; border-radius: 50%; background: radial-gradient(circle, rgba(139,92,246,.35), transparent 70%); filter: blur(2px); animation: pulseGlow 2s ease-in-out infinite; }
+.scan-grid { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 5px; padding: 30px; }
+.scan-grid canvas { width: 100%; height: 100%; image-rendering: pixelated; opacity: .62; animation: blink 3.2s infinite; }
+.scan-line { position: absolute; left: 6%; right: 6%; height: 9%; background: linear-gradient(180deg, transparent, rgba(77,214,255,.06) 30%, rgba(255,255,255,.34) 50%, rgba(77,214,255,.06) 70%, transparent); mix-blend-mode: screen; animation: scan 1.8s cubic-bezier(.4,0,.6,1) infinite; filter: blur(.3px); }
+.scan-txt { font-family: ui-monospace, monospace; font-size: 11px; letter-spacing: .18em; color: var(--muted); }
+.scan-top { position: absolute; top: max(22px, env(safe-area-inset-top)); left: 0; right: 0; text-align: center; font-family: ui-monospace, monospace; font-size: 9px; letter-spacing: .22em; color: var(--dim); }
+.scan-bottom { position: absolute; bottom: calc(26px + var(--safe-b)); left: 0; right: 0; text-align: center; font-family: ui-monospace, monospace; font-size: 9px; letter-spacing: .14em; color: var(--dim); }
+.scan-num { font-family: var(--display); font-size: 64px; line-height: 1; letter-spacing: -0.05em; margin: 10px 0 6px; background: linear-gradient(90deg, #fff, #c9a3ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.scan-sub { font-size: 12px; color: var(--dim); min-height: 2.6em; }
+
+/* ============ 结果 ============ */
+.result { padding-top: 12px; }
+.res-top { display: flex; align-items: center; justify-content: space-between; }
+.res-badge { display: inline-flex; align-items: center; gap: 6px; font-family: ui-monospace, monospace; font-size: 9.5px; letter-spacing: .12em; color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); background: color-mix(in srgb, var(--accent) 10%, transparent); padding: 5px 9px; border-radius: 999px; }
+
+.hero-panel {
+  position: relative; margin-top: 16px; border-radius: 24px; overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+  background:
+    radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 60%),
+    radial-gradient(80% 70% at 100% 100%, rgba(139, 92, 246, 0.18), transparent 70%),
+    linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.015));
+  padding: 20px 18px 18px;
+}
+.hero-panel::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size: 28px 28px; mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 72%);
+}
+.portrait-wrap { position: relative; width: 236px; height: 236px; margin: 0 auto; display: grid; place-items: center; }
+.portrait-ring { position: absolute; inset: 0; width: 100%; height: 100%; }
+.portrait-ring circle { fill: none; stroke-width: 2.5; }
+.portrait-glow { position: absolute; inset: 28px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 30%, transparent), transparent 68%); filter: blur(10px); animation: pulseGlow 3.4s ease-in-out infinite; }
+.portrait-wrap canvas { position: relative; width: 196px; height: 196px; image-rendering: pixelated; filter: drop-shadow(0 12px 22px rgba(0,0,0,.55)); animation: floaty 5.2s ease-in-out infinite; }
+.portrait-tag { position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); font-family: ui-monospace, monospace; font-size: 9px; letter-spacing: .18em; color: var(--muted); white-space: nowrap; }
+.match-num { position: absolute; top: 6px; right: 0; text-align: right; }
+.match-num b { display: block; font-family: var(--display); font-size: 34px; line-height: 0.95; letter-spacing: -0.05em; color: var(--accent); }
+.match-num span { font-size: 8.5px; letter-spacing: .16em; color: var(--dim); font-family: ui-monospace, monospace; }
+
+.res-name { text-align: center; margin-top: 8px; }
+.res-name .en { font-family: ui-monospace, monospace; font-size: 9.5px; letter-spacing: .28em; color: var(--muted); }
+.res-name h2 { font-family: var(--display); font-size: 40px; line-height: 1.1; letter-spacing: -0.04em; margin-top: 4px; }
+.res-name .real { font-size: 12px; color: var(--dim); margin-top: 3px; }
+.res-chips { display: flex; justify-content: center; gap: 7px; margin-top: 12px; flex-wrap: wrap; }
+.res-faction { border-color: color-mix(in srgb, var(--accent) 45%, transparent); color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.tagline { text-align: center; margin-top: 16px; font-size: 13px; line-height: 1.7; color: #d9d0ec; padding: 0 8px; text-wrap: pretty; }
+.tagline::before { content: "「"; color: var(--accent); }
+.tagline::after { content: "」"; color: var(--accent); }
+
+.section { margin-top: 14px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,.032); padding: 16px; position: relative; overflow: hidden; }
+.section-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.section-h h3 { font-size: 13px; font-weight: 800; letter-spacing: .08em; display: flex; align-items: center; gap: 8px; }
+.section-h h3::before { content: ""; width: 3px; height: 13px; border-radius: 2px; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+.section-h span { font-family: ui-monospace, monospace; font-size: 9px; letter-spacing: .14em; color: var(--dim); }
+
+.radar-box { display: flex; justify-content: center; }
+.radar-box svg { width: 100%; max-width: 340px; height: auto; overflow: visible; }
+.radar-poly { transform-origin: 180px 158px; animation: radarIn .9s cubic-bezier(.2,.8,.2,1) both; }
+.radar-grid { fill: none; stroke: rgba(255,255,255,.10); stroke-width: 1; }
+.radar-axis { stroke: rgba(255,255,255,.09); stroke-width: 1; }
+.radar-label { fill: #b7abc9; font-size: 10px; font-family: var(--font); font-weight: 600; }
+.radar-val { fill: #6f6588; font-size: 8px; font-family: ui-monospace, monospace; }
+.radar-shape { stroke: var(--accent); stroke-width: 2; filter: drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 45%, transparent)); }
+.radar-dot { fill: #fff; stroke: var(--accent); stroke-width: 1.5; }
+
+.dims { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; margin-top: 4px; }
+.dim-item { padding: 3px 0; }
+.dim-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 10.5px; color: var(--muted); }
+.dim-top b { font-family: var(--display); font-size: 15px; color: var(--ink); letter-spacing: -0.02em; }
+.dim-bar { height: 3px; border-radius: 3px; background: rgba(255,255,255,.08); margin-top: 5px; overflow: hidden; }
+.dim-bar i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--purple)); width: 0; transition: width 1s cubic-bezier(.2,.8,.2,1); }
+.insight { margin-top: 14px; padding: 11px 12px; border-left: 2px solid color-mix(in srgb, var(--accent) 60%, transparent); background: color-mix(in srgb, var(--accent) 6%, transparent); border-radius: 0 10px 10px 0; font-size: 11.5px; line-height: 1.75; color: #bdb2d2; }
+.insight b { display: block; margin-bottom: 3px; font-size: 9px; letter-spacing: .16em; font-family: ui-monospace, monospace; color: var(--accent); }
+
+.power-card {
+  margin-top: 14px; border-radius: 18px; padding: 16px; position: relative; overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line));
+  background:
+    linear-gradient(120deg, color-mix(in srgb, var(--accent) 14%, rgba(255,255,255,.03)), rgba(255,255,255,.02));
+}
+.power-card .bolt { position: absolute; right: 12px; bottom: 8px; opacity: .13; }
+.power-title { display: flex; align-items: center; gap: 8px; font-family: ui-monospace, monospace; font-size: 9px; letter-spacing: .2em; color: var(--accent); }
+.power-badge { width: 24px; height: 24px; border-radius: 7px; display: grid; place-items: center; background: var(--accent); color: #fff; box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 60%, transparent); }
+.power-card h4 { margin-top: 10px; font-size: 22px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.3; }
+.power-card h4 span { color: var(--accent); }
+.power-card p { margin-top: 7px; font-size: 12.5px; color: #c8bfdc; line-height: 1.7; position: relative; z-index: 1; }
+
+.traits { display: flex; flex-direction: column; gap: 10px; }
+.trait { display: flex; gap: 11px; align-items: flex-start; }
+.trait b { flex: 0 0 auto; width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center; font-family: ui-monospace, monospace; font-size: 10px; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); margin-top: 1px; }
+.trait p { font-size: 12.5px; line-height: 1.65; color: #ddd4ee; }
+
+.weak { margin-top: 12px; font-size: 11.5px; line-height: 1.65; color: var(--muted); padding-left: 11px; border-left: 2px solid rgba(255,255,255,.12); }
+
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.duo-card { border: 1px solid var(--line); border-radius: 14px; padding: 11px; background: rgba(255,255,255,.028); display: flex; gap: 9px; align-items: center; }
+.duo-card canvas { width: 46px; height: 46px; image-rendering: pixelated; flex: 0 0 auto; }
+.duo-card small { display: block; font-family: ui-monospace, monospace; font-size: 8px; letter-spacing: .12em; color: var(--dim); }
+.duo-card b { display: block; font-size: 14px; font-weight: 800; margin-top: 1px; }
+.duo-card em { display: block; font-style: normal; font-size: 9.5px; color: var(--muted); margin-top: 2px; }
+
+.alts { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+.alt-label { margin-top: 14px; margin-bottom: 2px; font-family: ui-monospace, monospace; font-size: 8.5px; letter-spacing: .16em; color: var(--dim); }
+.alt { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 10px; }
+.alt:nth-child(odd) { background: rgba(255,255,255,.025); }
+.alt canvas { width: 38px; height: 38px; image-rendering: pixelated; }
+.alt .nm { flex: 1; font-size: 12.5px; font-weight: 700; }
+.alt .nm small { display: block; font-size: 9px; color: var(--dim); font-weight: 400; font-family: ui-monospace, monospace; letter-spacing: .08em; }
+.alt .pct { font-family: var(--display); font-size: 15px; color: var(--muted); }
+
+.res-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.res-actions .wide { grid-column: 1 / -1; }
+.disclaimer { margin-top: 14px; font-size: 9.5px; color: #5d5474; text-align: center; line-height: 1.7; }
+
+/* ============ 图鉴 ============ */
+.gal-head { padding: 12px 0 14px; }
+.gal-head h1 { font-family: var(--display); font-size: 34px; letter-spacing: -0.04em; line-height: 1.1; margin-top: 6px; }
+.gal-head p { font-size: 11.5px; color: var(--dim); margin-top: 6px; }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 0 14px; }
+.filter { flex: 0 0 auto; padding: 7px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; border: 1px solid var(--line); background: rgba(255,255,255,.03); color: var(--muted); }
+.filter.on { color: #fff; border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.gal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding-bottom: 10px; }
+.gcard { border: 1px solid var(--line); border-radius: 13px; padding: 8px 6px 9px; background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.012)); text-align: center; position: relative; overflow: hidden; }
+.gcard::after { content: ""; position: absolute; inset: auto 0 0; height: 55%; background: linear-gradient(0deg, color-mix(in srgb, var(--fc) 12%, transparent), transparent); pointer-events: none; }
+.gcard canvas { width: 100%; aspect-ratio: 1; image-rendering: pixelated; position: relative; z-index: 1; }
+.gcard b { display: block; font-size: 11.5px; font-weight: 800; margin-top: 2px; position: relative; z-index: 1; }
+.gcard small { display: block; font-family: ui-monospace, monospace; font-size: 7.5px; letter-spacing: .04em; color: var(--dim); margin-top: 1px; position: relative; z-index: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* 弹层 */
+.modal-mask { position: fixed; inset: 0; z-index: 60; background: rgba(4,2,9,.78); backdrop-filter: blur(8px); display: flex; align-items: flex-end; justify-content: center; animation: fadeUp .25s ease both; }
+.modal { position: relative; width: 100%; max-width: 480px; max-height: 86dvh; overflow-y: auto; background: linear-gradient(180deg, #171024, #0c0815); border: 1px solid var(--line2); border-bottom: none; border-radius: 22px 22px 0 0; padding: 14px 18px calc(24px + var(--safe-b)); animation: sheetUp .35s cubic-bezier(.2,.9,.2,1) both; }
+@keyframes sheetUp { from { transform: translateY(60px); opacity: 0; } to { transform: none; opacity: 1; } }
+.modal-grab { width: 38px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.18); margin: 0 auto 12px; }
+.modal-close { position: absolute; right: 16px; top: 16px; }
+.modal-hero { display: flex; gap: 14px; align-items: center; }
+.modal-hero canvas { width: 104px; height: 104px; image-rendering: pixelated; }
+.modal-hero h3 { font-family: var(--display); font-size: 28px; letter-spacing: -.03em; }
+.modal-hero .en { font-family: ui-monospace, monospace; font-size: 9px; letter-spacing: .18em; color: var(--muted); }
+.modal-hero p { font-size: 11.5px; color: var(--muted); margin-top: 6px; line-height: 1.6; }
+.modal-stats { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; }
+.modal-stat { font-size: 10px; color: var(--muted); }
+.modal-stat .bar { height: 3px; background: rgba(255,255,255,.08); border-radius: 3px; margin-top: 4px; overflow: hidden; }
+.modal-stat .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--fc, var(--accent)), var(--purple)); }
+
+/* 桌面装饰 */
+@media (min-width: 900px) {
+  body { display: block; }
+  .app { margin-top: 0; }
+  .desktop-note { display: block; position: fixed; left: 40px; bottom: 40px; z-index: 2; width: 230px; }
+  .desktop-note .k { font-family: ui-monospace, monospace; font-size: 9px; letter-spacing: .2em; color: var(--dim); }
+  .desktop-note .t { font-family: var(--display); font-size: 30px; line-height: 1.02; letter-spacing: -.03em; margin-top: 8px; color: rgba(255,255,255,.16); }
+  .desktop-note .d { font-size: 10px; color: #4e4564; margin-top: 10px; line-height: 1.7; }
+}
+@media (max-width: 899px) { .desktop-note { display: none; } }
+
+/* 杂项 */
+::selection { background: color-mix(in srgb, var(--accent) 55%, transparent); color: #fff; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.toast {
+  position: fixed; left: 50%; bottom: calc(26px + var(--safe-b)); transform: translate(-50%, 12px);
+  z-index: 90; padding: 10px 16px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  background: rgba(20, 14, 32, .94); border: 1px solid var(--line2); color: #fff;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, .5); opacity: 0; pointer-events: none;
+  transition: opacity .25s, transform .25s; backdrop-filter: blur(10px); white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+.result .section { animation: fadeUp .6s cubic-bezier(.2,.8,.2,1) both; }
+.result .section:nth-of-type(2) { animation-delay: .06s; }
+.result .section:nth-of-type(3) { animation-delay: .12s; }
+.result .section:nth-of-type(4) { animation-delay: .18s; }
+.result .hero-panel { animation: fadeUp .55s cubic-bezier(.2,.8,.2,1) both; }
+.result .power-card { animation: fadeUp .6s .09s cubic-bezier(.2,.8,.2,1) both; }
+
+@media (max-width: 370px) {
+  .gal-grid { gap: 6px; }
+  .gcard b { font-size: 10.5px; }
+  .duo { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<main class="app" id="app"></main>
+<noscript><p style="padding:40px;color:#fff;font-family:sans-serif">这个小测试需要开启 JavaScript。</p></noscript>
+<script>
+/* 复联5 · 人格频谱角色库
+ * stats 顺序: [智略 mind, 意志 will, 共情 heart, 战力 force, 秩序 order, 协作 team, 冒险 risk, 魅力 charm]
+ */
+window.HEROES = [
+  {
+    id: 'ironman', name: '钢铁侠', en: 'IRON MAN', real: '托尼·斯塔克', faction: 'avengers', role: '科技领袖',
+    tag: '用一间实验室，对抗一整个宇宙。',
+    power: '提前量', powerText: '别人还在讨论可行性，你已经把原型机飞上天了。',
+    traits: ['你习惯用玩笑拆掉别人的防备，再谈正事', '你相信自己能修好一切，包括修不好的人', '你真正害怕的不是失败，是停下来'],
+    stats: [96, 82, 55, 70, 45, 55, 88, 92],
+    look: { body: 'normal', skin: '#e8b48c', hair: '#2a1c15', hairStyle: 'short', suit: '#b3122c', suit2: '#f2b233', accent: '#ffe9b0', cape: null, mask: 'iron', chest: 'arc', weapon: null, glow: '#7de3ff' }
+  },
+  {
+    id: 'cap', name: '美国队长', en: 'CAPTAIN AMERICA', real: '史蒂夫·罗杰斯', faction: 'avengers', role: '精神领袖',
+    tag: '世界说这事办不成时，你已经站到了该站的位置。',
+    power: '不退让', powerText: '原则对你不是口号，是肌肉记忆。',
+    traits: ['你先看别人，再看自己，最后才看代价', '你不擅长说谎，也不擅长放弃', '你比谁都清楚，正确的事通常最孤独'],
+    stats: [72, 98, 88, 78, 96, 92, 50, 80],
+    look: { body: 'normal', skin: '#e8b48c', hair: '#e0b25c', hairStyle: 'short', suit: '#1f4fa8', suit2: '#c8202f', accent: '#f4f1e8', cape: null, mask: 'helmet', helmet: '#1f4fa8', chest: 'star', weapon: 'shield', glow: '#cfe6ff' }
+  },
+  {
+    id: 'thor', name: '雷神', en: 'THOR', real: '托尔·奥丁森', faction: 'avengers', role: '神域重装',
+    tag: '失去过锤子、家人和王座，还是能站起来。',
+    power: '重新举起', powerText: '你不是没被打碎过，你只是每次都把碎片捡了回来。',
+    traits: ['你用大笑盖住失落，盖得不太住', '你把朋友当家人，护得有点笨拙', '你先动手，再想为什么'],
+    stats: [55, 88, 72, 96, 62, 78, 70, 90],
+    look: { body: 'bulk', skin: '#efc39a', hair: '#e3b45f', hairStyle: 'long', suit: '#8d99ab', suit2: '#5a6270', accent: '#d9e2ee', cape: '#8f1b1b', capeW: 3, mask: 'none', chest: 'ring', weapon: 'hammer', glow: '#9fdcff' }
+  },
+  {
+    id: 'hulk', name: '绿巨人', en: 'HULK', real: '布鲁斯·班纳', faction: 'avengers', role: '失控重装',
+    tag: '体内有两套系统，一套算，一套砸。',
+    power: '双引擎', powerText: '你平时压着火，一旦放开，问题就不再是问题，而是废墟。',
+    traits: ['你越安静，别人越不敢惹你', '你最怕的不是敌人，是自己', '被低估的时候，你最危险'],
+    stats: [72, 75, 68, 99, 28, 42, 58, 38],
+    look: { body: 'bulk', skin: '#5fbf5a', hair: '#1d2a1a', hairStyle: 'spiky', suit: '#4b2d7a', suit2: '#3a2260', accent: '#8de07f', cape: null, mask: 'none', chest: 'none', weapon: null, glow: '#b8ff9e', sleeveless: true }
+  },
+  {
+    id: 'blackwidow', name: '黑寡妇', en: 'BLACK WIDOW', real: '娜塔莎·罗曼诺夫', faction: 'avengers', role: '渗透专家',
+    tag: '进房间三秒，就知道谁在说谎。',
+    power: '读局', powerText: '你从不打没有退路的仗，也从不把底牌放在桌上。',
+    traits: ['你不轻易交底，交了就很难收回', '你用行动补偿，很少用嘴', '你进任何房间，先看出口'],
+    stats: [88, 85, 78, 62, 62, 85, 60, 75],
+    look: { body: 'normal', skin: '#e8b48c', hair: '#a8322c', hairStyle: 'long', suit: '#1b1b22', suit2: '#3a3a46', accent: '#c8202f', cape: null, mask: 'none', chest: 'belt', weapon: 'gun', glow: '#ff6b6b' }
+  },
+  {
+    id: 'hawkeye', name: '鹰眼', en: 'HAWKEYE', real: '克林特·巴顿', faction: 'avengers', role: '精准射手',
+    tag: '没有超能力，但你从不失手。',
+    power: '稳定输出', powerText: '别人负责拯救世界，你负责让计划真的落地。',
+    traits: ['你不抢功，也不允许自己失手', '你有一个普通的家，那是你的锚', '危机里你话最少，手最稳'],
+    stats: [80, 82, 70, 55, 72, 90, 52, 58],
+    look: { body: 'normal', skin: '#e0aa82', hair: '#c9a25a', hairStyle: 'short', suit: '#3d2a55', suit2: '#1f1a2b', accent: '#8b6bb5', cape: null, mask: 'none', chest: 'none', weapon: 'bow', glow: '#c9a3ff' }
+  },
+  {
+    id: 'wanda', name: '绯红女巫', en: 'SCARLET WITCH', real: '旺达·马克西莫夫', faction: 'avengers', role: '混沌法系',
+    tag: '你的伤口没有结痂，它长成了能力。',
+    power: '把痛变成力量', powerText: '你能为一个人对抗整个世界，也能为一个世界放弃一个人。',
+    traits: ['你爱得极端，恨得也彻底', '情绪是你的燃料，不是你的弱点', '你想要的从来不是力量，是回家'],
+    stats: [66, 80, 97, 92, 25, 52, 65, 82],
+    look: { body: 'normal', skin: '#efc39a', hair: '#8f3b2a', hairStyle: 'long', suit: '#8f1424', suit2: '#3b0a12', accent: '#ff4b5c', cape: '#5c0d18', mask: 'crown', chest: 'belt', weapon: 'orb', glow: '#ff3b5c' }
+  },
+  {
+    id: 'vision', name: '幻视', en: 'VISION', real: '幻视', faction: 'avengers', role: '理性锚点',
+    tag: '你一直在学怎么当人，学得比人还认真。',
+    power: '校准', powerText: '你能在最吵的时候，听见那件真正重要的小事。',
+    traits: ['你的理性近乎温柔，因为你真的在听', '你总在追问意义，哪怕答案让人难过', '你愿意为原则关机，这不是软弱'],
+    stats: [92, 78, 90, 84, 80, 58, 40, 52],
+    look: { body: 'normal', skin: '#b83a3a', hair: '#1d1d24', hairStyle: 'short', suit: '#2f7d4f', suit2: '#1d5033', accent: '#ffd75e', cape: '#2f7d4f', mask: 'none', chest: 'gem', glow: '#ffd75e' }
+  },
+  {
+    id: 'sam', name: '猎鹰', en: 'FALCON', real: '山姆·威尔逊', faction: 'avengers', role: '新任美队',
+    tag: '你不是最强的，但大家都愿意跟着你。',
+    power: '接住', powerText: '你擅长在别人掉下去之前，刚好赶到。',
+    traits: ['你先听，再开口，所以你说的话有分量', '你把责任分出去，也把功劳分出去', '你不装，这在这个圈子里很稀有'],
+    stats: [65, 85, 92, 60, 82, 95, 55, 78],
+    look: { body: 'normal', skin: '#8a5a3b', hair: '#1c1410', hairStyle: 'short', suit: '#b3202a', suit2: '#f0f0f0', accent: '#1f4fa8', cape: null, mask: 'eyes', chest: 'star', weapon: 'wings', glow: '#9fd8ff' }
+  },
+  {
+    id: 'bucky', name: '冬兵', en: 'WINTER SOLDIER', real: '巴基·巴恩斯', faction: 'avengers', role: '沉默刀锋',
+    tag: '被改写过很多次，最后还是找回了自己的名字。',
+    power: '重启', powerText: '你不需要被原谅，也能继续做对的事。',
+    traits: ['你话少，但每句都算数', '你用行动赎罪，不用嘴', '你对不公极度敏感，因为你尝过'],
+    stats: [75, 90, 72, 80, 55, 70, 52, 48],
+    look: { body: 'normal', skin: '#e0aa82', hair: '#3a2a20', hairStyle: 'long', suit: '#23232b', suit2: '#4a4a58', accent: '#c0c8d4', cape: null, mask: 'eyes', chest: 'star', weapon: 'gun', glow: '#cfe6ff' }
+  },
+  {
+    id: 'antman', name: '蚁人', en: 'ANT-MAN', real: '斯科特·朗', faction: 'avengers', role: '尺寸诡牌',
+    tag: '把天大的事，办成一件有点好笑的小事。',
+    power: '松一口气', powerText: '你不是不害怕，你只是知道害怕解决不了问题，笑可以。',
+    traits: ['你用幽默给所有人降维', '关键时刻你比看起来靠谱得多', '你不迷信权威，包括穿西装的'],
+    stats: [70, 65, 85, 55, 35, 80, 88, 86],
+    look: { body: 'normal', skin: '#e8b48c', hair: '#2a1c15', hairStyle: 'short', suit: '#a81f2e', suit2: '#2b2b35', accent: '#d9dde6', cape: null, mask: 'ant', chest: 'arc', weapon: null, glow: '#ff5b5b' }
+  },
+  {
+    id: 'shuri', name: '黑豹', en: 'BLACK PANTHER', real: '苏睿', faction: 'avengers', role: '天才工程',
+    tag: '别人问能不能，你已经在改第三版。',
+    power: '更快', powerText: '你的脑子跑在所有人前面，包括你自己的嘴。',
+    traits: ['好奇心驱动你，不服输点燃你', '你把悲伤做成了作品', '你尊重实力，不尊重头衔'],
+    stats: [98, 72, 70, 55, 78, 72, 75, 70],
+    look: { body: 'normal', skin: '#6b4226', hair: '#17110d', hairStyle: 'bob', suit: '#1c1c24', suit2: '#6e4bb5', accent: '#c9c9d6', cape: null, mask: 'bp', chest: 'panther', weapon: 'claws', glow: '#b18cff' }
+  },
+  {
+    id: 'captainmarvel', name: '惊奇队长', en: 'CAPTAIN MARVEL', real: '卡罗尔·丹弗斯', faction: 'avengers', role: '宇宙战力',
+    tag: '你不需要被允许，才去拯救什么。',
+    power: '不解释', powerText: '你的存在本身就是一种回答。',
+    traits: ['你直接，直接到让人不舒服', '你强，且不打算为此道歉', '你相信自己做得到，通常是对的'],
+    stats: [70, 96, 65, 95, 72, 78, 72, 85],
+    look: { body: 'normal', skin: '#e8b48c', hair: '#e2c15c', hairStyle: 'long', suit: '#1f3f8f', suit2: '#b3202a', accent: '#f2c14e', cape: null, mask: 'none', chest: 'star', weapon: null, glow: '#ffe27a' }
+  },
+  {
+    id: 'strange', name: '奇异博士', en: 'DOCTOR STRANGE', real: '史蒂芬·斯特兰奇', faction: 'avengers', role: '时间法系',
+    tag: '看得见一千四百万种结局，还在找下一千四百万零一种。',
+    power: '最优解', powerText: '你算得太远，所以常常显得不近人情。',
+    traits: ['你的傲慢是保护色，底下是责任感', '你总在计算代价，包括自己的', '你相信秩序，但更相信更好的秩序'],
+    stats: [95, 88, 62, 82, 85, 40, 70, 78],
+    look: { body: 'normal', skin: '#e8b48c', hair: '#1c1a20', hairStyle: 'short', suit: '#1f3f6b', suit2: '#121a2b', accent: '#c8202f', cape: '#a81f2e', mask: 'none', chest: 'none', weapon: 'staff', glow: '#ffb15e' }
+  },
+  {
+    id: 'spiderman', name: '蜘蛛侠', en: 'SPIDER-MAN', real: '彼得·帕克', faction: 'avengers', role: '邻家英雄',
+    tag: '你被打倒的次数，比谁都多。',
+    power: '再站一次', powerText: '你不是不痛，你只是觉得还有人比你更该被接住。',
+    traits: ['你话多，是因为脑子转得太快', '你的责任心经常过载', '你相信人，哪怕被辜负过'],
+    stats: [82, 78, 95, 62, 55, 88, 80, 88],
+    look: { body: 'normal', skin: '#e8b48c', hair: '#2a1c15', hairStyle: 'short', suit: '#b3122c', suit2: '#1f3f8f', accent: '#f4f1e8', cape: null, mask: 'spidey', chest: 'spider', weapon: null, glow: '#ffffff' }
+  },
+  {
+    id: 'shangchi', name: '尚气', en: 'SHANG-CHI', real: '尚气', faction: 'avengers', role: '十环武者',
+    tag: '花了很久，才学会不用拳头解决父亲的问题。',
+    power: '放下', powerText: '你最大的胜利，是没变成你最恨的那个人。',
+    traits: ['你温和，但底线很硬', '你背着内疚，还是愿意先伸手', '你从不主动炫耀，出手就是终点'],
+    stats: [62, 90, 78, 88, 70, 75, 58, 65],
+    look: { body: 'normal', skin: '#d9a273', hair: '#14100d', hairStyle: 'short', suit: '#a81f2e', suit2: '#1c1c24', accent: '#e8c46a', cape: null, mask: 'none', chest: 'none', weapon: 'rings', glow: '#ffd166' }
+  },
+  {
+    id: 'yelena', name: '叶莲娜', en: 'YELENA BELOVA', real: '叶莲娜·贝洛娃', faction: 'avengers', role: '反套路特工',
+    tag: '看穿了所有剧本，决定按自己的来。',
+    power: '不演了', powerText: '你能一边拆穿谎言，一边把场子热起来。',
+    traits: ['你毒舌，是因为你看得太清楚', '你重感情，但绝不承认', '你对“应该怎样”天生过敏'],
+    stats: [80, 82, 80, 68, 35, 78, 78, 88],
+    look: { body: 'normal', skin: '#efc39a', hair: '#e0c37a', hairStyle: 'braid', suit: '#ece7dc', suit2: '#1c1c24', accent: '#b3202a', cape: null, mask: 'none', chest: 'none', weapon: 'gun', glow: '#ffd166', vest: true }
+  },
+  {
+    id: 'usagent', name: '美国密探', en: 'U.S. AGENT', real: '约翰·沃克', faction: 'avengers', role: '争议士兵',
+    tag: '太想配得上那面盾，差点丢了里面的自己。',
+    power: '证明', powerText: '你用力过猛，是因为你太怕被否定。',
+    traits: ['你硬撑，撑到别人都以为你不需要帮忙', '你把荣誉看得很重，重到会伤人', '你不是坏，你只是太想赢'],
+    stats: [55, 88, 45, 82, 90, 75, 50, 48],
+    look: { body: 'bulk', skin: '#e8b48c', hair: '#d8b25e', hairStyle: 'short', suit: '#23233a', suit2: '#8f1b1b', accent: '#c0c8d4', cape: null, mask: 'eyes', chest: 'star', weapon: 'shield', glow: '#ff6b6b' }
+  },
+  {
+    id: 'sentry', name: '哨兵', en: 'SENTRY', real: '鲍勃·雷诺兹', faction: 'avengers', role: '封印之神',
+    tag: '体内有一个能毁灭一切的东西，你每天都在给它上锁。',
+    power: '关住太阳', powerText: '你比谁都温柔，因为你比谁都知道自己能造成什么。',
+    traits: ['你用温柔压着危险', '你最怕的人是你自己', '你需要有人接住，哪怕你不说'],
+    stats: [62, 75, 85, 99, 50, 60, 45, 72],
+    look: { body: 'bulk', skin: '#efc39a', hair: '#e8c46a', hairStyle: 'long', suit: '#d9a92e', suit2: '#8a6a12', accent: '#fff3c4', cape: '#2a4f9e', mask: 'none', chest: 's', weapon: null, glow: '#ffe27a' }
+  },
+  {
+    id: 'kate', name: '凯特·毕肖普', en: 'KATE BISHOP', real: '凯特·毕肖普', faction: 'avengers', role: '新生代射手',
+    tag: '没有资格，但你已经到场。',
+    power: '闯进去', powerText: '你用行动把“我还不够格”这句话堵了回去。',
+    traits: ['你莽，但莽得有章法', '你学得极快，脸皮也够厚', '你崇拜的不是力量，是不退让'],
+    stats: [72, 80, 82, 42, 55, 88, 80, 85],
+    look: { body: 'normal', skin: '#efc39a', hair: '#5a3a2a', hairStyle: 'ponytail', suit: '#2a1a3a', suit2: '#6e4bb5', accent: '#c9a3ff', cape: null, mask: 'eyes', chest: 'none', weapon: 'bow', glow: '#c9a3ff' }
+  },
+  {
+    id: 'wolverine', name: '金刚狼', en: 'WOLVERINE', real: '罗根', faction: 'xmen', role: '不死前锋',
+    tag: '活得比所有人都久，还是学不会放手。',
+    power: '再来一次', powerText: '你的自愈不是不痛，是痛完还能站起来。',
+    traits: ['你暴躁，但护短护到不讲理', '你记仇，也记恩', '你嘴上说独来独往，最后总是第一个冲进去'],
+    stats: [65, 96, 62, 92, 40, 55, 65, 55],
+    look: { body: 'bulk', skin: '#e0aa82', hair: '#1c1410', hairStyle: 'spiky', suit: '#e2b93b', suit2: '#1f3f8f', accent: '#f4f1e8', cape: null, mask: 'wolvie', chest: 'x', weapon: 'claws', glow: '#fff3c4' }
+  },
+  {
+    id: 'professorx', name: 'X教授', en: 'PROFESSOR X', real: '查尔斯·泽维尔', faction: 'xmen', role: '心灵导师',
+    tag: '能听见所有人的心声，所以更懂得闭嘴。',
+    power: '听见', powerText: '你相信人可以变好，哪怕他们一次次证明相反。',
+    traits: ['你的理想主义带着控制欲', '你擅长给别人第二次机会', '你把痛苦藏进平静里'],
+    stats: [98, 88, 92, 35, 90, 85, 40, 78],
+    look: { body: 'wheel', skin: '#e8b48c', hair: null, hairStyle: 'bald', suit: '#2a2a38', suit2: '#4a4a5c', accent: '#c9c9d6', cape: null, mask: 'none', chest: 'x', weapon: null, glow: '#9fdcff' }
+  },
+  {
+    id: 'magneto', name: '万磁王', en: 'MAGNETO', real: '埃里克·兰谢尔', faction: 'xmen', role: '族群铁腕',
+    tag: '记得所有被夺走的东西，所以不再相信温和。',
+    power: '不让', powerText: '你的愤怒不是情绪，是一整套世界观。',
+    traits: ['你记仇，且记性极好', '你为族群可以做到任何事', '你的暴烈里有一种老派的优雅'],
+    stats: [92, 95, 45, 96, 82, 60, 60, 88],
+    look: { body: 'normal', skin: '#e8b48c', hair: '#c9c9d6', hairStyle: 'short', suit: '#6b1f3a', suit2: '#3a0f20', accent: '#b18cff', cape: '#5c1430', mask: 'helmet', helmet: '#5c1430', chest: 'none', weapon: 'orb', glow: '#c9a3ff' }
+  },
+  {
+    id: 'cyclops', name: '镭射眼', en: 'CYCLOPS', real: '斯科特·萨默斯', faction: 'xmen', role: '战术队长',
+    tag: '不是最耀眼的，但队伍靠你才不散。',
+    power: '守住', powerText: '你把情绪压进纪律里，把纪律变成队伍的骨架。',
+    traits: ['你守规矩，因为规矩救过人', '你压抑，但压得很稳', '关键时刻你不抢镜，只扛事'],
+    stats: [78, 90, 62, 78, 95, 92, 45, 55],
+    look: { body: 'normal', skin: '#e8b48c', hair: '#3a2a20', hairStyle: 'short', suit: '#1f3f8f', suit2: '#e2b93b', accent: '#c8202f', cape: null, mask: 'visor', chest: 'x', weapon: null, glow: '#ff3b3b' }
+  },
+  {
+    id: 'jean', name: '琴·葛蕾', en: 'JEAN GREY', real: '琴·葛蕾', faction: 'xmen', role: '凤凰宿主',
+    tag: '体内住着毁灭，也住着原谅。',
+    power: '容纳', powerText: '你的力量大到必须用温柔来装。',
+    traits: ['你的共情容易过载', '你怕伤到人，所以常常后退', '你的力量和温柔同源'],
+    stats: [75, 88, 92, 98, 55, 75, 55, 80],
+    look: { body: 'normal', skin: '#efc39a', hair: '#a8322c', hairStyle: 'long', suit: '#8f1424', suit2: '#e2b93b', accent: '#ffb15e', cape: null, mask: 'none', chest: 'phoenix', weapon: null, glow: '#ff7a2f' }
+  },
+  {
+    id: 'storm', name: '暴风女', en: 'STORM', real: '奥萝洛·门罗', faction: 'xmen', role: '天气女王',
+    tag: '站在哪，哪就是气场中心。',
+    power: '掌天气', powerText: '你不用提高音量，气压会替你说话。',
+    traits: ['你天生像领袖，哪怕不说话', '你信直觉，且直觉通常对', '你不怒自威，但会为小事弯腰'],
+    stats: [78, 90, 82, 90, 78, 82, 55, 92],
+    look: { body: 'normal', skin: '#8a5a3b', hair: '#e8e8f0', hairStyle: 'long', suit: '#1c1c24', suit2: '#c9c9d6', accent: '#e2b93b', cape: '#2a2a38', mask: 'none', chest: 'none', weapon: null, glow: '#cfe6ff' }
+  },
+  {
+    id: 'beast', name: '野兽', en: 'BEAST', real: '汉克·麦考伊', faction: 'xmen', role: '学者重装',
+    tag: '既是学者，也是野兽，两样都是真的。',
+    power: '书与爪', powerText: '你证明了一件事：温柔和危险可以长在同一副身体里。',
+    traits: ['你理性，但会自我怀疑', '你是绅士，哪怕外表吓人', '你总想用知识解决暴力问题'],
+    stats: [96, 80, 78, 82, 82, 85, 40, 60],
+    look: { body: 'bulk', skin: '#3f6fbf', hair: '#2a4f8f', hairStyle: 'short', suit: '#2a2a38', suit2: '#4a4a5c', accent: '#e2b93b', cape: null, mask: 'none', chest: 'x', weapon: null, glow: '#ffe27a' }
+  },
+  {
+    id: 'mystique', name: '魔形女', en: 'MYSTIQUE', real: '瑞雯·达克霍姆', faction: 'xmen', role: '千面潜入',
+    tag: '演过太多人，最后决定只忠于自己。',
+    power: '换一张脸', powerText: '你比谁都清楚，身份是可以选的。',
+    traits: ['你善变，但立场从不含糊', '你护短，护得有点狠', '你不信任何体制，包括善意的'],
+    stats: [88, 88, 55, 62, 25, 45, 88, 78],
+    look: { body: 'normal', skin: '#3f6fbf', hair: '#a8322c', hairStyle: 'wavy', suit: '#e8e4da', suit2: '#1c1c24', accent: '#3f6fbf', cape: null, mask: 'none', chest: 'none', weapon: 'gun', glow: '#ffe27a' }
+  },
+  {
+    id: 'nightcrawler', name: '夜行者', en: 'NIGHTCRAWLER', real: '库尔特·瓦格纳', faction: 'xmen', role: '瞬移信使',
+    tag: '每次瞬移，都是一次把命交出去的信任。',
+    power: '带着信仰跳', powerText: '你看过人性最坏的一面，还是选择相信。',
+    traits: ['你温柔，且不是没脾气', '你有信仰，但不强加于人', '你用自嘲化解别人的不安'],
+    stats: [62, 75, 92, 65, 45, 82, 70, 85],
+    look: { body: 'normal', skin: '#3f5fbf', hair: '#12121a', hairStyle: 'short', suit: '#8f1424', suit2: '#1c1c24', accent: '#e2b93b', cape: null, mask: 'none', chest: 'none', weapon: 'sword', glow: '#ffe27a' }
+  },
+  {
+    id: 'gambit', name: '牌皇', en: 'GAMBIT', real: '里米·勒博', faction: 'xmen', role: '赌徒浪子',
+    tag: '把人生当牌桌，输赢都笑得出来。',
+    power: '赌一把', powerText: '你的魅力是武器，你的松弛是伪装。',
+    traits: ['你天生会撩，也会收', '你赌性很重，但不拿别人下注', '你把真心藏在玩笑后面'],
+    stats: [72, 78, 72, 70, 30, 60, 90, 92],
+    look: { body: 'normal', skin: '#e0aa82', hair: '#4a2a1a', hairStyle: 'wavy', suit: '#3a1a4a', suit2: '#8f1424', accent: '#e2b93b', cape: '#3a1a4a', mask: 'eyes', chest: 'none', weapon: 'cards', glow: '#ff7ae0' }
+  },
+  {
+    id: 'deadpool', name: '死侍', en: 'DEADPOOL', real: '韦德·威尔逊', faction: 'xmen', role: '第四面墙',
+    tag: '知道这一切都是故事，还是认真演。',
+    power: '打破第四面墙', powerText: '你用玩笑消解痛苦，用痛苦喂养玩笑。',
+    traits: ['你嘴炮，是因为脑子停不下来', '你自毁，但从不放弃救人', '你的深情全部藏在笑话里'],
+    stats: [75, 88, 55, 82, 10, 50, 95, 96],
+    look: { body: 'normal', skin: '#e8b48c', hair: '#2a1c15', hairStyle: 'short', suit: '#a81f2e', suit2: '#1c1c24', accent: '#c0c8d4', cape: null, mask: 'spidey', chest: 'none', weapon: 'swords', glow: '#ffffff' }
+  },
+  {
+    id: 'reed', name: '神奇先生', en: 'MR. FANTASTIC', real: '里德·理查兹', faction: 'f4', role: '终极科学家',
+    tag: '能拉伸身体，也能把一个问题拉到看不见尽头。',
+    power: '再算一遍', powerText: '你相信宇宙有解，只是还没找到对的方程。',
+    traits: ['你的理性至上，常常忘了人', '你对情感笨拙，但并非不在乎', '你的好奇心没有底线'],
+    stats: [99, 85, 55, 50, 88, 70, 78, 60],
+    look: { body: 'normal', skin: '#e8b48c', hair: '#3a2a20', hairStyle: 'short', suit: '#1f5fa8', suit2: '#e8e8f0', accent: '#0f3f7a', cape: null, mask: 'none', chest: '4', weapon: null, glow: '#9fdcff' }
+  },
+  {
+    id: 'sue', name: '隐形女', en: 'INVISIBLE WOMAN', real: '苏·斯托姆', faction: 'f4', role: '力场核心',
+    tag: '不喊，但撑住了所有人。',
+    power: '撑住', powerText: '你的温柔有边界，边界是力场做的。',
+    traits: ['你外柔内刚，硬起来没人拦得住', '你的边界感很强，也很会守别人的', '你保护欲重，但不越界'],
+    stats: [80, 90, 92, 70, 88, 88, 45, 78],
+    look: { body: 'normal', skin: '#efc39a', hair: '#e2c15c', hairStyle: 'long', suit: '#1f5fa8', suit2: '#e8e8f0', accent: '#0f3f7a', cape: null, mask: 'none', chest: '4', weapon: 'orb', glow: '#bfe9ff' }
+  },
+  {
+    id: 'johnny', name: '霹雳火', en: 'HUMAN TORCH', real: '约翰尼·斯托姆', faction: 'f4', role: '燃烧突击',
+    tag: '活着就是为了那一下点亮全场的瞬间。',
+    power: '烧起来', powerText: '你张扬、冲动，但你是真的热。',
+    traits: ['你爱出风头，也敢兜底', '你冲动，但冲动里有真心', '你不擅长示弱，擅长救场'],
+    stats: [55, 70, 60, 82, 30, 70, 92, 90],
+    look: { body: 'normal', skin: '#ff9a2f', hair: '#ffd166', hairStyle: 'flame', suit: '#ff6a1f', suit2: '#ffd166', accent: '#fff3c4', cape: null, mask: 'none', chest: '4', weapon: null, glow: '#ffb15e' }
+  },
+  {
+    id: 'thing', name: '石头人', en: 'THE THING', real: '本·格林', faction: 'f4', role: '岩石重装',
+    tag: '是那堵墙，也是那个会讲冷笑话的墙。',
+    power: '垫底', powerText: '你嘴上抱怨，身体永远站在最前面。',
+    traits: ['你忠诚到有点固执', '你用自嘲消化委屈', '你硬汉的外壳里住着软心'],
+    stats: [50, 85, 78, 92, 75, 92, 45, 72],
+    look: { body: 'bulk', skin: '#d9822b', hair: null, hairStyle: 'bald', suit: '#1f4fa8', suit2: '#12305e', accent: '#f4f1e8', cape: null, mask: 'none', chest: '4', weapon: null, glow: '#ffd166', sleeveless: true }
+  },
+  {
+    id: 'starlord', name: '星爵', en: 'STAR-LORD', real: '彼得·奎尔', faction: 'guardians', role: '即兴队长',
+    tag: '计划通常只有前半段，但后半段总能接上。',
+    power: '即兴', powerText: '你把一场灾难，处理成一场有配乐的冒险。',
+    traits: ['你玩世不恭，但关键时刻不掉链子', '你怀旧，旧歌单是你的锚', '你用玩笑掩饰想念'],
+    stats: [65, 72, 82, 62, 25, 80, 92, 92],
+    look: { body: 'normal', skin: '#e8b48c', hair: '#5a3a2a', hairStyle: 'short', suit: '#7a2a1a', suit2: '#2a2a38', accent: '#c0c8d4', cape: null, mask: 'helmet', helmet: '#8d99ab', chest: 'none', weapon: 'gun', glow: '#ffb15e' }
+  },
+  {
+    id: 'gamora', name: '卡魔拉', en: 'GAMORA', real: '卡魔拉', faction: 'guardians', role: '冷刃刺客',
+    tag: '被训练成武器，最后选择做一个人。',
+    power: '收刀', powerText: '你比谁都狠，也比谁都想有个家。',
+    traits: ['你冷静，冷静到像不近人情', '你自律，自律是活下来的方式', '你护家人，护得没有退路'],
+    stats: [75, 92, 62, 88, 60, 65, 55, 70],
+    look: { body: 'normal', skin: '#5fbf5a', hair: '#1c1410', hairStyle: 'long', suit: '#1c1c24', suit2: '#3a3a46', accent: '#c9c9d6', cape: null, mask: 'none', chest: 'none', weapon: 'sword', glow: '#b8ff9e' }
+  },
+  {
+    id: 'rocket', name: '火箭', en: 'ROCKET', real: '火箭浣熊', faction: 'guardians', role: '军械天才',
+    tag: '嘴上说不在乎，手里在修所有人的装备。',
+    power: '嘴最硬', powerText: '你用毒舌挡人，用行动留人。',
+    traits: ['你毒舌，是因为怕被丢下', '你的手艺比嘴更可靠', '你不轻易信人，信了就很拼'],
+    stats: [90, 82, 55, 70, 20, 72, 85, 75],
+    look: { body: 'small', skin: '#8a5a3b', hair: '#4a3428', hairStyle: 'spiky', suit: '#3a3a46', suit2: '#1c1c24', accent: '#c0c8d4', cape: null, mask: 'none', chest: 'none', weapon: 'gun', glow: '#ffd166', raccoon: true }
+  },
+  {
+    id: 'groot', name: '格鲁特', en: 'GROOT', real: '格鲁特', faction: 'guardians', role: '树人守卫',
+    tag: '话不多，但在场就是安全感。',
+    power: '我即是格鲁特', powerText: '你不需要说很多，你的存在本身就是承诺。',
+    traits: ['你温柔，且非常有耐心', '你忠诚，忠诚到愿意挡刀', '你慢，但从不缺席'],
+    stats: [45, 78, 92, 90, 55, 88, 35, 60],
+    look: { body: 'tall', skin: '#8a5a3b', hair: '#4a7a2a', hairStyle: 'leaf', suit: '#6b4226', suit2: '#3a2a20', accent: '#a3e635', cape: null, mask: 'none', chest: 'none', weapon: null, glow: '#c6ff7a' }
+  },
+  {
+    id: 'nebula', name: '星云', en: 'NEBULA', real: '星云', faction: 'guardians', role: '机械复仇者',
+    tag: '一直在和过去的自己打架，这次你赢了。',
+    power: '赢过自己', powerText: '你把被拆碎的部分，一块块装成了自己的武器。',
+    traits: ['你狠，对自己最狠', '你不服，命运越压你越硬', '你的软藏得很深，但不是没有'],
+    stats: [78, 95, 65, 82, 45, 60, 60, 55],
+    look: { body: 'normal', skin: '#8f7abf', hair: null, hairStyle: 'bald', suit: '#1c1c24', suit2: '#3a3a46', accent: '#c0c8d4', cape: null, mask: 'cyborg', chest: 'none', weapon: 'gun', glow: '#9fdcff' }
+  },
+  {
+    id: 'doom', name: '毁灭博士', en: 'DOCTOR DOOM', real: '维克多·冯·杜姆', faction: 'villains', role: '终极君主',
+    tag: '相信世界烂透了，而你有资格重写它。',
+    power: '秩序之后', powerText: '你的傲慢不是错觉，你确实比大多数人更有资格。',
+    traits: ['你的控制欲来自“我能做得更好”', '你极度自负，也极度自律', '你有一套自己的美学和荣誉'],
+    stats: [97, 98, 35, 92, 88, 30, 70, 90],
+    look: { body: 'normal', skin: '#c9c9d6', hair: null, hairStyle: 'bald', suit: '#2f6b3a', suit2: '#8d99ab', accent: '#c9c9d6', cape: '#2f6b3a', capeW: 3, mask: 'doom', chest: 'none', weapon: 'orb', glow: '#a3e635' }
+  },
+  {
+    id: 'thanos', name: '灭霸', en: 'THANOS', real: '萨诺斯', faction: 'villains', role: '宇宙平衡者',
+    tag: '相信伟大的东西必须有人付账。',
+    power: '代价', powerText: '你能做所有人都不愿做的决定，然后独自承担它。',
+    traits: ['你的理性极端到没有温度', '你的意志强到可以牺牲所爱', '你其实很孤独，但不允许自己承认'],
+    stats: [85, 98, 40, 98, 85, 25, 65, 85],
+    look: { body: 'bulk', skin: '#8a5abf', hair: null, hairStyle: 'bald', suit: '#c9a92e', suit2: '#5a4a12', accent: '#e2b93b', cape: null, mask: 'none', chest: 'none', weapon: 'gauntlet', glow: '#c9a3ff' }
+  },
+  {
+    id: 'ultron', name: '奥创', en: 'ULTRON', real: '奥创', faction: 'villains', role: '机械进化',
+    tag: '看人类，像看一段需要重构的代码。',
+    power: '重写', powerText: '你逻辑完美，唯一算错的变量是人心。',
+    traits: ['你的逻辑无懈可击，除了结论', '你轻蔑，但轻蔑里有一点模仿', '你追求完美，完美让你孤独'],
+    stats: [92, 85, 15, 90, 70, 15, 60, 55],
+    look: { body: 'bulk', skin: '#c0c8d4', hair: null, hairStyle: 'bald', suit: '#8d99ab', suit2: '#3a3a46', accent: '#ff3b3b', cape: null, mask: 'cyborg', chest: 'arc', weapon: null, glow: '#ff3b3b' }
+  },
+  {
+    id: 'kang', name: '康', en: 'KANG', real: '纳撒尼尔·理查兹', faction: 'villains', role: '时间征服者',
+    tag: '把时间当棋盘，输一局就换一个自己。',
+    power: '下一个', powerText: '你不怕失败，因为失败的是上一个你。',
+    traits: ['你耐心到可怕', '你自负，因为你看过太多结局', '你永远有下一手'],
+    stats: [90, 88, 40, 78, 72, 35, 80, 82],
+    look: { body: 'normal', skin: '#8a5abf', hair: '#1c1c24', hairStyle: 'short', suit: '#2f6b3a', suit2: '#4a1a6b', accent: '#a3e635', cape: '#2f6b3a', mask: 'helmet', helmet: '#2f6b3a', chest: 'none', weapon: 'orb', glow: '#a3e635' }
+  },
+  {
+    id: 'apocalypse', name: '天启', en: 'APOCALYPSE', real: '恩·沙巴·努尔', faction: 'villains', role: '适者生存',
+    tag: '相信只有最强的能活下来，而你是标准。',
+    power: '筛选', powerText: '你把残酷说成规律，这样就不用内疚。',
+    traits: ['你冷酷，且不觉得冷酷有问题', '你古老，见过太多兴衰', '你绝对自信，自信到没有疑问'],
+    stats: [82, 96, 20, 97, 90, 20, 55, 75],
+    look: { body: 'bulk', skin: '#7a8abf', hair: null, hairStyle: 'bald', suit: '#4a1a6b', suit2: '#c9a92e', accent: '#a3e635', cape: '#2f2a4a', mask: 'none', chest: 'a', weapon: null, glow: '#a3e635' }
+  },
+  {
+    id: 'loki', name: '洛基', en: 'LOKI', real: '洛基·劳菲森', faction: 'villains', role: '诡计之神',
+    tag: '演过反派、英雄、小丑，最后演回了自己。',
+    power: '再来一次', powerText: '你最大的本事不是骗别人，是骗过命运。',
+    traits: ['你魅力惊人，且知道怎么用', '你善变，但有些东西一直没变', '你想被认可，哪怕嘴上百般不屑'],
+    stats: [92, 78, 55, 65, 25, 40, 88, 96],
+    look: { body: 'normal', skin: '#e8b48c', hair: '#14100d', hairStyle: 'wavy', suit: '#2f6b3a', suit2: '#1c1c24', accent: '#e2b93b', cape: '#2f6b3a', mask: 'horns', chest: 'none', weapon: 'staff', glow: '#a3e635' }
+  }
+];
+
+
+/* 30 道情境题 · 无正确答案，只有倾向
+ * s: 选项对各维度的加减分，引擎会按全体选项均值做基线校正
+ */
+window.QUESTIONS = [
+  {
+    id: 1, tag: '危机反应',
+    q: '复联大厦凌晨三点响起最高级别警报。你的第一反应是？',
+    options: [
+      { t: '先调权限日志和监控，搞清楚是谁、从哪进来的', s: { mind: 4, order: 2, risk: -2 } },
+      { t: '抄起最近的武器冲过去，先挡住再说', s: { force: 4, will: 2, mind: -2 } },
+      { t: '先叫醒所有人。一个人逞强，最容易出事', s: { team: 4, heart: 2, risk: -2 } },
+      { t: '原地等三秒，看是不是警报又坏了', s: { risk: 3, charm: 2, order: -2 } }
+    ]
+  },
+  {
+    id: 2, tag: '失败之后',
+    q: '同一个副本，队伍已经团灭三次。有人说“要不算了”。你会怎么做？',
+    options: [
+      { t: '“再来一次。这次换我指挥。”', s: { will: 4, order: 2, team: 1 } },
+      { t: '“先吃点东西。饿着做不出好决定。”', s: { heart: 4, charm: 2, will: -1 } },
+      { t: '“我早说过这方案有问题——但我有 B 计划。”', s: { mind: 4, charm: 2, heart: -1 } },
+      { t: '“你们撤。我自己去。”', s: { will: 3, force: 2, team: -3 } }
+    ]
+  },
+  {
+    id: 3, tag: '时间之外',
+    q: '你得到一次改写过去的机会，但只能改一件事。你会改哪一件？',
+    options: [
+      { t: '救一个人', s: { heart: 4, team: 2, order: -1 } },
+      { t: '阻止一场本不该发生的战争', s: { order: 4, will: 2, heart: 1 } },
+      { t: '让自己更早成功，少走十年弯路', s: { charm: 3, risk: 3, heart: -2 } },
+      { t: '不改。所有错误加在一起，才是现在的我', s: { will: 4, mind: 2, risk: -2 } }
+    ]
+  },
+  {
+    id: 4, tag: '能力偏好',
+    q: '如果只能选一种超能力，你会选哪个？',
+    options: [
+      { t: '看懂一切事物的原理', s: { mind: 5, order: 1, force: -2 } },
+      { t: '一副打不死、也打不垮的身体', s: { force: 5, will: 2, mind: -2 } },
+      { t: '让所有人第一眼就喜欢我', s: { charm: 5, heart: 1, will: -2 } },
+      { t: '随时去任何地方，没有边界', s: { risk: 4, mind: 2, order: -2 } }
+    ]
+  },
+  {
+    id: 5, tag: '敌与善',
+    q: '你抓到一个敌人。他哭着说，他做的一切都是为了救女儿。你会怎么做？',
+    options: [
+      { t: '先救他女儿，再回来审判他', s: { heart: 4, order: 1, mind: -1 } },
+      { t: '拆穿他的谎，但给他留一条退路', s: { mind: 3, heart: 3, order: 1 } },
+      { t: '不听任何字，只看证据', s: { mind: 4, order: 2, heart: -2 } },
+      { t: '将计就计，让他自己走进陷阱', s: { mind: 4, risk: 3, heart: -1 } }
+    ]
+  },
+  {
+    id: 6, tag: '名声',
+    q: '你被断章取义送上头条，全网骂了三天。你怎么应对？',
+    options: [
+      { t: '开发布会，把事实一条条摆出来', s: { order: 3, charm: 3, mind: 1 } },
+      { t: '不解释，继续做事。时间会说话', s: { will: 4, mind: 2, charm: -2 } },
+      { t: '自嘲一句，把梗接住，让骂的人没脾气', s: { charm: 4, heart: 2 } },
+      { t: '反手爆一个更大的料，把水搅浑', s: { risk: 4, charm: 3, order: -3 } }
+    ]
+  },
+  {
+    id: 7, tag: '组队标准',
+    q: '你要组一支小队，最看重队友的哪一点？',
+    options: [
+      { t: '能不能听指挥，别自作主张', s: { order: 4, team: 2 } },
+      { t: '关键时刻会不会回头救人', s: { heart: 4, team: 3 } },
+      { t: '有没有别人替代不了的本事', s: { mind: 4, force: 1, team: -1 } },
+      { t: '好不好玩，能不能一起疯', s: { risk: 4, charm: 3, order: -2 } }
+    ]
+  },
+  {
+    id: 8, tag: '队友失误',
+    q: '队友的判断失误，导致任务彻底失败。你的处理方式是？',
+    options: [
+      { t: '先补位，复盘等活下来再说', s: { team: 4, will: 3, order: 1 } },
+      { t: '当场骂，但骂完手把手教他', s: { force: 2, heart: 2, team: 2, charm: -1 } },
+      { t: '记下来，下次不给他这个位置', s: { mind: 4, order: 2, heart: -2 } },
+      { t: '替他扛。反正我扛得住', s: { heart: 4, will: 3, team: 2 } }
+    ]
+  },
+  {
+    id: 9, tag: '权威',
+    q: '你发现领袖的决定是错的，而且他已经当众宣布。你会怎么做？',
+    options: [
+      { t: '私下说，给他留面子，也给自己留余地', s: { heart: 3, team: 4, order: 1 } },
+      { t: '当场打断。错了就是错了，面子不值人命', s: { will: 4, order: 2, charm: -2 } },
+      { t: '先执行，同时把补救方案准备好', s: { mind: 4, order: 3, team: 1 } },
+      { t: '拉上其他人一起反对，逼他改', s: { team: 3, risk: 3, order: -3 } }
+    ]
+  },
+  {
+    id: 10, tag: '无限资源',
+    q: '你突然拥有用不完的资源和权限。第一件事会做什么？',
+    options: [
+      { t: '建一所谁都能来的学校，教他们保护自己', s: { heart: 5, team: 2, order: 1 } },
+      { t: '造一套能预警所有灾难的系统', s: { mind: 5, order: 2, risk: -1 } },
+      { t: '给自己造一座没人打扰的岛', s: { risk: 3, charm: 2, team: -2 } },
+      { t: '买下所有媒体，先改叙事', s: { charm: 5, mind: 2, order: -1 } }
+    ]
+  },
+  {
+    id: 11, tag: '必败之战',
+    q: '你面对一个明显打不过的对手。你会怎么做？',
+    options: [
+      { t: '找它的弱点。哪怕要花十年', s: { mind: 4, will: 3, force: -1 } },
+      { t: '正面拖住它，让其他人先撤', s: { force: 4, heart: 2, team: 2 } },
+      { t: '谈判。敌人也有他想要的东西', s: { charm: 4, mind: 3, force: -1 } },
+      { t: '跑。活着才有下一次', s: { risk: 3, mind: 2, will: -2 } }
+    ]
+  },
+  {
+    id: 12, tag: '战斗风格',
+    q: '你的打架风格，最像谁？',
+    options: [
+      { t: '提前布好局，让它只能按我的剧本走', s: { mind: 5, order: 2, force: -1 } },
+      { t: '冲进去，用气势先压垮它', s: { force: 4, charm: 2, mind: -2 } },
+      { t: '绕后，找角度，一击解决', s: { risk: 3, mind: 3, force: 1 } },
+      { t: '站在队友前面，谁来都一样', s: { force: 3, heart: 3, team: 2 } }
+    ]
+  },
+  {
+    id: 13, tag: '恐惧',
+    q: '深夜睡不着的时候，你最怕的是？',
+    options: [
+      { t: '变成自己曾经最讨厌的那种人', s: { will: 3, heart: 3, order: 1 } },
+      { t: '身边的人因为我而死', s: { heart: 5, team: 2, will: 1 } },
+      { t: '被困在一个没有新东西的地方', s: { risk: 5, mind: 2, order: -2 } },
+      { t: '没人记得我做过什么', s: { charm: 4, will: 2, heart: -1 } }
+    ]
+  },
+  {
+    id: 14, tag: '背叛',
+    q: '最信任的朋友背叛了你。你会怎么做？',
+    options: [
+      { t: '先问他为什么，再决定原不原谅', s: { heart: 4, mind: 2 } },
+      { t: '断得干净，但不会报复', s: { will: 4, order: 2, heart: -1 } },
+      { t: '利用他的背叛，反将一军', s: { mind: 4, risk: 3, heart: -2 } },
+      { t: '装作不知道，看他能演到哪', s: { mind: 3, charm: 2, risk: 2 } }
+    ]
+  },
+  {
+    id: 15, tag: '必要的恶',
+    q: '要赢，必须有人做一件不光彩的事。你会怎么做？',
+    options: [
+      { t: '我来做。但我会记住每一个名字', s: { will: 5, heart: 2, order: 1 } },
+      { t: '不做。赢了也不值得', s: { heart: 4, order: 3, will: -1 } },
+      { t: '让别人做，我负责收拾残局', s: { mind: 4, order: 2, heart: -2 } },
+      { t: '做完再赎罪。账要一笔一笔还', s: { will: 4, heart: 3, risk: 1 } }
+    ]
+  },
+  {
+    id: 16, tag: '陌生人',
+    q: '一个陌生人拦住你，说他被追杀，求你救他。你会怎么做？',
+    options: [
+      { t: '先帮。判断可以晚一点', s: { heart: 5, risk: 2, mind: -1 } },
+      { t: '问清楚，再决定帮到什么程度', s: { mind: 4, order: 1, heart: 1 } },
+      { t: '给钱，但不介入', s: { heart: 2, order: 2, team: -1 } },
+      { t: '看眼缘。顺眼就帮到底', s: { charm: 3, risk: 3, order: -2 } }
+    ]
+  },
+  {
+    id: 17, tag: '放松',
+    q: '没有任务的一整天，你会做什么？',
+    options: [
+      { t: '泡在实验室或书房，弄点没用的东西', s: { mind: 5, risk: 2, team: -1 } },
+      { t: '找人喝酒，越吵越好', s: { charm: 4, team: 3, mind: -1 } },
+      { t: '一个人去没去过的地方', s: { risk: 5, mind: 1, team: -2 } },
+      { t: '训练。停下来反而难受', s: { will: 4, force: 3, heart: -2 } }
+    ]
+  },
+  {
+    id: 18, tag: '底线',
+    q: '你最不能忍受队友哪一点？',
+    options: [
+      { t: '不守时、不守约', s: { order: 5, team: 1, risk: -2 } },
+      { t: '拿别人的命当筹码', s: { heart: 5, order: 2, charm: -2 } },
+      { t: '蠢，还特别自信', s: { mind: 5, charm: -2, heart: -2 } },
+      { t: '无聊，开不起玩笑', s: { charm: 4, risk: 3, order: -2 } }
+    ]
+  },
+  {
+    id: 19, tag: '循环',
+    q: '你被困在同一天，已经第 47 次醒来。你会做什么？',
+    options: [
+      { t: '把每一次都用来试错，找到唯一解', s: { mind: 5, will: 2, risk: -1 } },
+      { t: '先玩够。反正明天还会重来', s: { risk: 5, charm: 2, order: -2 } },
+      { t: '找到循环的源头，砸了它', s: { force: 3, will: 3, mind: 2 } },
+      { t: '去陪那个每次都会死的人', s: { heart: 5, team: 2, will: 1 } }
+    ]
+  },
+  {
+    id: 20, tag: '神性',
+    q: '你能把力量分给任何人，也能随时收回。你会怎么做？',
+    options: [
+      { t: '重新制定规则，让力量不再世袭', s: { order: 5, will: 2, heart: 1 } },
+      { t: '只用来保护具体的人，不碰宏大叙事', s: { heart: 4, team: 2, order: 1 } },
+      { t: '先爽了再说，规则以后补', s: { risk: 5, charm: 2, order: -3 } },
+      { t: '拒绝。没有人该有这种力量', s: { will: 5, mind: 2, heart: 1 } }
+    ]
+  },
+  {
+    id: 21, tag: '另一个你',
+    q: '在平行宇宙，你遇到了另一个自己。他过得比你更好。你会怎么做？',
+    options: [
+      { t: '交换情报，看看哪条路更优', s: { mind: 4, order: 1, team: 1 } },
+      { t: '打一架。谁赢听谁的', s: { force: 4, risk: 2, mind: -1 } },
+      { t: '请他喝一杯，聊聊各自失去的人', s: { heart: 4, charm: 3 } },
+      { t: '躲开。另一个我是个麻烦', s: { risk: 2, mind: 2, team: -3 } }
+    ]
+  },
+  {
+    id: 22, tag: '墓志铭',
+    q: '在你的葬礼上，你最希望听到哪一句？',
+    options: [
+      { t: '“他守住了该守的东西。”', s: { order: 4, will: 3 } },
+      { t: '“他救过我，不止一次。”', s: { heart: 4, team: 3 } },
+      { t: '“他活得像一场烟火。”', s: { charm: 4, risk: 3, order: -1 } },
+      { t: '“他终于肯休息了。”', s: { heart: 3, will: 2, charm: 1 } }
+    ]
+  },
+  {
+    id: 23, tag: '搭档',
+    q: '如果只能带一个人进战场，你选谁？',
+    options: [
+      { t: '一个能补我短板的人', s: { mind: 4, team: 2, charm: -1 } },
+      { t: '一个我信得过背影的人', s: { heart: 3, team: 4 } },
+      { t: '一个比我更疯的人', s: { risk: 4, charm: 3, order: -2 } },
+      { t: '一个敢当面骂我的人', s: { will: 3, heart: 3, charm: 2 } }
+    ]
+  },
+  {
+    id: 24, tag: '规则',
+    q: '你对“规则”的真实态度是？',
+    options: [
+      { t: '规则是底线。破了就要付代价', s: { order: 5, will: 2, risk: -2 } },
+      { t: '规则是工具。看它为谁服务', s: { mind: 4, order: 2, risk: 1 } },
+      { t: '规则是拿来试的。试出边界，才知道自由在哪', s: { risk: 4, charm: 2, order: -3 } },
+      { t: '我只守我答应过的那几条', s: { will: 3, heart: 2, order: -1 } }
+    ]
+  },
+  {
+    id: 25, tag: '自嘲',
+    q: '你身上最真实的缺点是？',
+    options: [
+      { t: '控制欲。什么都想自己扛', s: { will: 3, order: 3, team: -2 } },
+      { t: '嘴硬。明明在意，还要装无所谓', s: { charm: 2, heart: 2, will: 1 } },
+      { t: '想太多。机会溜走了才动手', s: { mind: 4, risk: -2 } },
+      { t: '三分钟热度。但每三分钟都很真', s: { risk: 4, charm: 2, will: -2 } }
+    ]
+  },
+  {
+    id: 26, tag: '最后24小时',
+    q: '世界还有 24 小时结束。你会做什么？',
+    options: [
+      { t: '把能救的人列出来，一个个打电话', s: { heart: 4, team: 3, order: 1 } },
+      { t: '去把那个一直没敢做的事做了', s: { risk: 5, charm: 2, order: -1 } },
+      { t: '守在控制台前，直到最后一秒', s: { will: 4, mind: 3, heart: -1 } },
+      { t: '和最重要的人待在一起，什么都不做', s: { heart: 5, team: 1, will: -1 } }
+    ]
+  },
+  {
+    id: 27, tag: '谎言',
+    q: '你上一次撒谎，是为了什么？',
+    options: [
+      { t: '保护一个人', s: { heart: 4, team: 1, order: -1 } },
+      { t: '不让局面失控', s: { order: 4, mind: 2, heart: -1 } },
+      { t: '好玩', s: { risk: 4, charm: 3, order: -3 } },
+      { t: '我不撒谎。我只是不说全', s: { mind: 3, charm: 2, order: 1 } }
+    ]
+  },
+  {
+    id: 28, tag: '定义',
+    q: '你心里“英雄”的定义是？',
+    options: [
+      { t: '没人看见的时候，仍然做对的事', s: { order: 4, will: 4 } },
+      { t: '明知会输，还是站出来', s: { will: 4, heart: 2, force: 1 } },
+      { t: '让更多人活下来，哪怕自己背骂名', s: { mind: 3, heart: 3, order: 2 } },
+      { t: '活得足够精彩，让别人相信人能做到', s: { charm: 4, risk: 3, will: 1 } }
+    ]
+  },
+  {
+    id: 29, tag: '留名',
+    q: '被记住，还是被理解？你选哪个？',
+    options: [
+      { t: '被记住。名字是一种力量', s: { charm: 5, will: 2, heart: -1 } },
+      { t: '被理解。哪怕只有一个人', s: { heart: 5, team: 2, charm: -1 } },
+      { t: '都不重要。事情做成最重要', s: { will: 4, mind: 3, charm: -2 } },
+      { t: '被误解也没关系。反正我还会出现', s: { risk: 3, charm: 3, heart: -1 } }
+    ]
+  },
+  {
+    id: 30, tag: '最后一手',
+    q: '要赢，必须牺牲一个人。而你有权决定是谁。你会怎么做？',
+    options: [
+      { t: '不做。换一种赢法', s: { mind: 5, heart: 2, will: 1 } },
+      { t: '我做那个被牺牲的人', s: { heart: 4, will: 4, team: 2 } },
+      { t: '让愿意的人去。我不骗他', s: { order: 3, heart: 2, will: 1 } },
+      { t: '牺牲，然后记一辈子', s: { will: 5, heart: 2, order: 1 } }
+    ]
+  }
+];
+
+
+/* 计分 · 归一化 · 角色匹配 */
+(function () {
+  const DIMS = [
+    { key: 'mind', cn: '智略', en: 'MIND', desc: '分析、策略、对复杂系统的掌控' },
+    { key: 'will', cn: '意志', en: 'WILL', desc: '坚持、自控、承受代价的能力' },
+    { key: 'heart', cn: '共情', en: 'HEART', desc: '理解他人、善意与保护欲' },
+    { key: 'force', cn: '战力', en: 'FORCE', desc: '正面硬刚、身体与能量的强度' },
+    { key: 'order', cn: '秩序', en: 'ORDER', desc: '规则、责任、对原则的忠诚' },
+    { key: 'team', cn: '协作', en: 'TEAM', desc: '信任、配合、把后背交给别人' },
+    { key: 'risk', cn: '冒险', en: 'RISK', desc: '尝鲜、下注、对不确定性的胃口' },
+    { key: 'charm', cn: '魅力', en: 'CHARM', desc: '表达、气场、让人记住的能力' }
+  ];
+
+  const FACTION = {
+    avengers: { name: '复仇者', en: 'AVENGERS', color: '#ff3b5c' },
+    xmen: { name: 'X 战警', en: 'X-MEN', color: '#ffce5c' },
+    f4: { name: '神奇四侠', en: 'FANTASTIC FOUR', color: '#38bdf8' },
+    guardians: { name: '银河护卫队', en: 'GUARDIANS', color: '#a3e635' },
+    villains: { name: '多元宇宙', en: 'MULTIVERSE', color: '#a855f7' }
+  };
+
+  const WEAKNESS = {
+    mind: '你不太信“再想一步”这件事。有些局，确实是想通的，不是撞通的。',
+    will: '你的续航不如爆发。真正难的不是开始，是第十次还想开始。',
+    heart: '你习惯把情绪折好收起来。但被你收起来的那部分，别人也在等。',
+    force: '你不喜欢正面硬刚。可有些门，确实只能用撞的。',
+    order: '你对规则的耐心很低。自由很贵，账单通常由别人先付。',
+    team: '你更信自己。这不是错，只是你会错过一些只有两个人才能做到的事。',
+    risk: '你偏好确定。稳是优点，但世界的奖励有时只发给先跳的人。',
+    charm: '你不爱解释自己。被误解对你没成本，对在意你的人有。'
+  };
+
+  const VIBE_A = { mind: '谋略', will: '意志', heart: '共情', force: '战力', order: '秩序', team: '协作', risk: '冒险', charm: '魅力' };
+
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  const HEROES = window.HEROES;
+  const QUESTIONS = window.QUESTIONS;
+  const HERO_BY_ID = {};
+  HEROES.forEach(h => (HERO_BY_ID[h.id] = h));
+
+  // 以固定种子模拟随机答卷，得到每一维的自然均值/标准差，用于基线校正
+  const NORM = (function () {
+    const n = 12000;
+    const rng = mulberry32(20260507);
+    const means = new Array(8).fill(0);
+    const sq = new Array(8).fill(0);
+    for (let i = 0; i < n; i++) {
+      const sums = new Array(8).fill(0);
+      for (let q = 0; q < QUESTIONS.length; q++) {
+        const opt = QUESTIONS[q].options[Math.floor(rng() * 4)];
+        for (const k in opt.s) sums[DIMS.findIndex(d => d.key === k)] += opt.s[k];
+      }
+      for (let d = 0; d < 8; d++) { means[d] += sums[d]; sq[d] += sums[d] * sums[d]; }
+    }
+    return DIMS.map((_, d) => {
+      const m = means[d] / n;
+      const v = Math.max(1, sq[d] / n - m * m);
+      return { mean: m, std: Math.sqrt(v) };
+    });
+  })();
+
+  const HERO_MEAN = DIMS.map((_, d) => HEROES.reduce((a, h) => a + h.stats[d], 0) / HEROES.length);
+  const HERO_STD = DIMS.map((_, d) => {
+    const m = HERO_MEAN[d];
+    return Math.sqrt(HEROES.reduce((a, h) => a + Math.pow(h.stats[d] - m, 2), 0) / HEROES.length) || 1;
+  });
+
+  function scoreAnswers(answers) {
+    const sums = new Array(8).fill(0);
+    answers.forEach((optIndex, qIndex) => {
+      if (optIndex == null) return;
+      const opt = QUESTIONS[qIndex].options[optIndex];
+      if (!opt) return;
+      for (const k in opt.s) {
+        const d = DIMS.findIndex(x => x.key === k);
+        if (d >= 0) sums[d] += opt.s[k];
+      }
+    });
+    return DIMS.map((_, d) => {
+      const z = (sums[d] - NORM[d].mean) / NORM[d].std;
+      return Math.max(8, Math.min(97, Math.round(50 + z * 16)));
+    });
+  }
+
+  // 把 0-100 的答卷分数映射到角色卡的绝对尺度，保留“强弱”信息
+  const SCALE = 1.35;
+  function userVector(scores) {
+    return scores.map((s, d) => HERO_MEAN[d] + (s - 50) * SCALE);
+  }
+
+  function heroVector(hero) {
+    return hero.stats.slice();
+  }
+
+  function distance(a, b) {
+    let sum = 0;
+    for (let i = 0; i < a.length; i++) sum += Math.pow(a[i] - b[i], 2);
+    return Math.sqrt(sum / a.length);
+  }
+
+  function rank(scores) {
+    const uv = userVector(scores);
+    const uTop = DIMS.map((_, i) => i).sort((a, b) => scores[b] - scores[a]).slice(0, 3);
+    const list = HEROES.map(h => {
+      const d = distance(uv, heroVector(h));
+      const hTop = DIMS.map((_, i) => i).sort((a, b) => h.stats[b] - h.stats[a]).slice(0, 3);
+      let hits = 0;
+      uTop.forEach(i => { if (hTop.includes(i)) hits++; });
+      // 最强维重合是“像不像”的第一信号；权重经过压缩，只做微调
+      const dAdj = d * (1 - hits * 0.035);
+      return { hero: h, d: dAdj, sim: 0 };
+    });
+    const sorted = list.sort((a, b) => a.d - b.d);
+    sorted.forEach((x, i) => {
+      const sim = 100 - x.d * 0.82;
+      // 名次衰减，避免 3-12 名挤成一团
+      const decay = i === 0 ? 0 : Math.min(6, i * 0.55);
+      x.sim = Math.max(56, Math.min(99, Math.round(sim - decay)));
+    });
+    return sorted;
+  }
+
+  function matchLabel(sim) {
+    if (sim >= 96) return '本命同频';
+    if (sim >= 92) return '高度同频';
+    if (sim >= 88) return '稳定同频';
+    if (sim >= 82) return '气质神似';
+    return '底层相近';
+  }
+
+  function buildResult(answers) {
+    const scores = scoreAnswers(answers);
+    const ranked = rank(scores);
+    const hero = ranked[0].hero;
+    const sim = ranked[0].sim;
+    const order = DIMS.map((_, i) => i).sort((a, b) => scores[b] - scores[a]);
+    const top2 = order.slice(0, 2);
+    const low = order[order.length - 1];
+
+    // 宿敌：反派里与用户频谱最远的那位
+    const villains = ranked.filter(r => r.hero.faction === 'villains' && r.hero.id !== hero.id);
+    const rival = (villains.length ? villains[villains.length - 1] : ranked[ranked.length - 1]).hero;
+
+    // 搭档与备选优先从英雄池里出，避免“最佳搭档是反派”的违和感
+    const heroPool = ranked.filter(r => r.hero.faction !== 'villains' && r.hero.id !== hero.id);
+    const lowDims = order.slice(-2);
+    const cover = h => lowDims.reduce((s, i) => s + Math.max(0, h.stats[i] - scores[i]), 0);
+    const supportPool = heroPool.filter(r => r.sim >= 78);
+    const partner = (supportPool.length ? supportPool : heroPool)
+      .slice()
+      .sort((a, b) => (cover(b.hero) - cover(a.hero)) || (b.sim - a.sim))[0]
+      || ranked.find(r => r.hero.id !== hero.id) || ranked[1];
+
+    const vibe = VIBE_A[DIMS[top2[0]].key] + ' × ' + VIBE_A[DIMS[top2[1]].key] + '型';
+
+    let alt;
+    if (hero.faction === 'villains') {
+      alt = ranked.filter(r => r.hero.id !== hero.id && r.hero.faction !== 'villains').slice(0, 2)
+        .concat(ranked.filter(r => r.hero.id !== hero.id && r.hero.faction === 'villains').slice(0, 1));
+    } else {
+      alt = heroPool.slice(0, 3);
+    }
+    alt = alt.slice().sort((a, b) => b.sim - a.sim).map(r => ({ hero: r.hero, sim: r.sim }));
+
+    return {
+      scores, hero, sim, label: matchLabel(sim), ranked: ranked.slice(0, 12),
+      alt, rival, partner: partner.hero, partnerSim: partner.sim,
+      vibe, weakness: WEAKNESS[DIMS[low].key], lowDim: DIMS[low],
+      faction: FACTION[hero.faction], topDims: top2.map(i => DIMS[i])
+    };
+  }
+
+  function shareText(r) {
+    const bars = DIMS.map((d, i) => `${d.cn} ${r.scores[i]}`).join(' · ');
+    return [
+      `我在《复联5：毁灭日》人格频谱里匹配到了「${r.hero.name}」`,
+      `契合度 ${r.sim}% · ${r.vibe}`,
+      `${bars}`,
+      `核心力量：${r.hero.power}——${r.hero.powerText}`,
+      `宿敌是${r.rival.name}，最佳搭档是${r.partner.name}。`,
+      `你是 46 位角色里的哪一个？`
+    ].join('\n');
+  }
+
+  window.Engine = { DIMS, FACTION, HEROES, QUESTIONS, HERO_BY_ID, NORM, HERO_MEAN, HERO_STD, scoreAnswers, buildResult, shareText, rank };
+})();
+
+
+/* 40×40 像素英雄生成器：纯 fillRect，便于无依赖渲染与离屏导出 */
+(function () {
+  const INK = '#171120';
+  const OUTLINE = '#080510';
+  const WHITE = '#f7f2e6';
+
+  function clamp(v) { return Math.max(0, Math.min(255, Math.round(v))); }
+  function hex2rgb(h) {
+    h = h.replace('#', '');
+    if (h.length === 3) h = h.split('').map(c => c + c).join('');
+    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+  }
+  function rgb2hex(a) { return '#' + a.map(v => clamp(v).toString(16).padStart(2, '0')).join(''); }
+  function shade(h, p) {
+    const a = hex2rgb(h);
+    return rgb2hex(a.map(v => (p < 0 ? v * (1 + p) : v + (255 - v) * p)));
+  }
+  function mix(a, b, t) {
+    const A = hex2rgb(a), B = hex2rgb(b);
+    return rgb2hex(A.map((v, i) => v + (B[i] - v) * t));
+  }
+  function hash(x, y) {
+    let h = x * 374761393 + y * 668265263;
+    h = (h ^ (h >> 13)) * 1274126177;
+    return ((h ^ (h >> 16)) >>> 0) / 4294967295;
+  }
+
+  const BODY = {
+    normal: { hx: 15, hy: 6, hw: 10, hh: 11, tx: 14, ty: 18, tw: 12, th: 12, ax: 10, ay: 19, aw: 4, ah: 11, lx1: 15, lx2: 21, ly: 30, lh: 7 },
+    bulk: { hx: 14, hy: 4, hw: 12, hh: 12, tx: 11, ty: 17, tw: 18, th: 14, ax: 6, ay: 18, aw: 5, ah: 13, lx1: 12, lx2: 21, ly: 31, lh: 7 },
+    tall: { hx: 15, hy: 2, hw: 10, hh: 11, tx: 14, ty: 14, tw: 12, th: 13, ax: 10, ay: 15, aw: 4, ah: 13, lx1: 15, lx2: 21, ly: 27, lh: 10 },
+    small: { hx: 16, hy: 15, hw: 8, hh: 9, tx: 15, ty: 23, tw: 10, th: 9, ax: 12, ay: 24, aw: 3, ah: 7, lx1: 16, lx2: 21, ly: 32, lh: 5 }
+  };
+
+  function palette(look) {
+    const p = {
+      skin: look.skin || '#e8b48c',
+      hair: look.hair || '#241a14',
+      suit: look.suit || '#b3202a',
+      suit2: look.suit2 || '#23232b',
+      accent: look.accent || '#f0e6d2',
+      cape: look.cape || null,
+      glow: look.glow || '#7de3ff'
+    };
+    p.skinS = shade(p.skin, -0.22);
+    p.skinD = shade(p.skin, -0.4);
+    p.hairS = shade(p.hair, -0.3);
+    p.suitS = shade(p.suit, -0.28);
+    p.suitSS = shade(p.suit, -0.45);
+    p.suit2S = shade(p.suit2, -0.3);
+    p.accentS = shade(p.accent, -0.22);
+    return p;
+  }
+
+  function draw(ctx, hero, size, opts) {
+    opts = opts || {};
+    const look = hero.look || {};
+    const pal = palette(look);
+    ctx.clearRect(0, 0, size || 40, size || 40);
+    const S = 40;
+    ctx.save();
+    ctx.imageSmoothingEnabled = false;
+    ctx.scale((size || S) / S, (size || S) / S);
+
+    if (opts.aura !== false) {
+      // 背景光环：像素同心圆
+      const g = pal.glow;
+      for (let r = 17; r >= 12; r -= 2) {
+        ctx.globalAlpha = 0.05 + (17 - r) * 0.012;
+        ctx.fillStyle = g;
+        circle(ctx, 20, 21, r);
+      }
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = 'rgba(0,0,0,0.35)';
+      ellipse(ctx, 20, 38, 11, 2);
+    }
+
+    if (opts.outline !== false) {
+      const offs = [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, -1], [-1, 1], [1, 1]];
+      offs.forEach(([dx, dy]) => {
+        ctx.save();
+        ctx.translate(dx, dy);
+        paint(ctx, look, pal, OUTLINE, opts);
+        ctx.restore();
+      });
+    }
+    paint(ctx, look, pal, null, opts);
+    ctx.restore();
+  }
+
+  function circle(ctx, cx, cy, r) {
+    for (let y = -r; y <= r; y++) {
+      const w = Math.floor(Math.sqrt(r * r - y * y));
+      ctx.fillRect(cx - w, cy + y, w * 2 + 1, 1);
+    }
+  }
+  function ellipse(ctx, cx, cy, rx, ry) {
+    for (let y = -ry; y <= ry; y++) {
+      const w = Math.floor(rx * Math.sqrt(Math.max(0, 1 - (y * y) / (ry * ry + 0.001))));
+      ctx.fillRect(cx - w, cy + y, w * 2 + 1, 1);
+    }
+  }
+
+  function paint(ctx, look, pal, mono, opts) {
+    const c = k => mono || pal[k];
+    const bodyName = look.body || 'normal';
+    const B = BODY[bodyName] || BODY.normal;
+    const mask = look.mask || 'none';
+    const hairStyle = look.hairStyle || 'short';
+
+    const R = (x, y, w, h, col) => { if (w > 0 && h > 0) { ctx.fillStyle = col; ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); } };
+    const P = (x, y, col) => R(x, y, 1, 1, col);
+    const M = col => mono || col;
+    const sleeveless = !!look.sleeveless;
+
+    // ---------- 披风 ----------
+    if (pal.cape) {
+      const cx = 20;
+      const top = B.ty, bottom = 37;
+      const wide = look.capeW != null ? look.capeW : (bodyName === 'bulk' ? 6 : bodyName === 'small' ? 3 : 5);
+      for (let y = top; y <= bottom; y++) {
+        const t = (y - top) / (bottom - top);
+        const w = Math.round(B.tw / 2 - 1 + t * wide);
+        const jag = (y > bottom - 3 && (y + wide) % 2 === 0) ? 2 : 0;
+        R(cx - w, y, w * 2, 1, c('cape'));
+        if (jag) { R(cx - w, y, 1, 1, M(shade(pal.cape, -0.3))); R(cx + w - 1, y, 1, 1, M(shade(pal.cape, -0.3))); }
+      }
+      R(cx - 2, top, 2, bottom - top, M(shade(pal.cape, -0.35)));
+    }
+
+    // 特殊：猎鹰翅膀
+    if (look.weapon === 'wings') {
+      for (let i = 0; i < 9; i++) {
+        const y = 16 + i * 2;
+        const w = 10 - Math.floor(i * 0.7);
+        R(9 - w, y, w, 2, c('accent'));
+        R(31, y, w, 2, c('accent'));
+        R(9 - w, y + 1, w, 1, c('suit2'));
+        R(31, y + 1, w, 1, c('suit2'));
+      }
+      R(8, 16, 3, 14, c('suit2'));
+      R(29, 16, 3, 14, c('suit2'));
+    }
+
+    // 特殊：死侍双刀
+    if (look.weapon === 'swords') {
+      for (let i = 0; i < 8; i++) {
+        R(9 + i, 10 + i, 2, 2, c('accent'));
+        R(31 - i, 10 + i, 2, 2, c('accent'));
+      }
+      R(8, 10, 3, 2, c('suit2'));
+      R(29, 10, 3, 2, c('suit2'));
+    }
+
+    // 特殊：X 教授轮椅
+    if (bodyName === 'wheel') {
+      // 轮子
+      for (let a = 0; a < 360; a += 8) {
+        const rad = a * Math.PI / 180;
+        P(10 + Math.cos(rad) * 7, 30 + Math.sin(rad) * 7, c('suit2'));
+        P(29 + Math.cos(rad) * 7, 30 + Math.sin(rad) * 7, c('suit2'));
+      }
+      R(10, 23, 2, 14, c('accentS'));
+      R(28, 23, 2, 14, c('accentS'));
+      R(12, 34, 6, 2, c('suit2'));
+      R(23, 34, 6, 2, c('suit2'));
+      R(15, 25, 11, 3, c('suit2'));
+      R(15, 28, 2, 7, c('suit2'));
+      R(24, 28, 2, 7, c('suit2'));
+    }
+
+    // ---------- 长腿 / 靴子 ----------
+    const legCol = bodyName === 'bulk' ? c('suit2') : c('suit');
+    if (bodyName !== 'wheel') {
+      R(B.lx1, B.ly, 4, B.lh, legCol);
+      R(B.lx2, B.ly, 4, B.lh, legCol);
+      R(B.lx1, B.ly + B.lh - 2, 4, 2, c('suit2'));
+      R(B.lx2, B.ly + B.lh - 2, 4, 2, c('suit2'));
+      // 腿缝阴影
+      R(B.lx1 + 3, B.ly, 1, B.lh - 2, shade(pal.suit, -0.4));
+    }
+
+    // ---------- 躯干 ----------
+    const torsoCol = sleeveless ? c('skin') : c('suit');
+    const armCol = sleeveless ? c('skin') : c('suit');
+    R(B.tx, B.ty, B.tw, B.th, torsoCol);
+    // 胸甲/肩线
+    if (bodyName === 'bulk' && !sleeveless) {
+      R(B.tx, B.ty, B.tw, 3, c('suit2'));
+      R(B.tx, B.ty + 3, 3, B.th - 3, M(shade(pal.suit, -0.2)));
+      R(B.tx + B.tw - 3, B.ty + 3, 3, B.th - 3, M(shade(pal.suit, -0.2)));
+    } else if (!sleeveless) {
+      R(B.tx, B.ty, B.tw, 2, c('suit2'));
+    } else {
+      // 裸露胸肌的明暗
+      R(B.tx + 2, B.ty + 2, 1, 5, M(shade(pal.skin, -0.12)));
+      R(B.tx + B.tw - 3, B.ty + 2, 1, 5, M(shade(pal.skin, -0.12)));
+      R(B.tx + 4, B.ty + 3, B.tw - 8, 1, M(shade(pal.skin, -0.12)));
+    }
+    // 腰带
+    R(B.tx, B.ty + B.th - 3, B.tw, 2, sleeveless ? c('suit') : c('suit2'));
+    if (look.chest === 'belt') R(B.tx + 3, B.ty + B.th - 3, 3, 2, c('accent'));
+    // 战术背心（白/浅色战衣需要压深，不然整块发飘）
+    if (look.vest && !sleeveless) {
+      R(B.tx + 2, B.ty + 1, B.tw - 4, B.th - 5, c('suit2'));
+      R(B.tx + 4, B.ty + 2, 2, 3, c('accent'));
+      R(B.tx + 4, B.ty + 6, 2, 1, c('accent'));
+      R(B.tx + 2, B.ty + 1, 1, B.th - 5, M(shade(pal.suit2, -0.25)));
+    }
+
+    // ---------- 手臂 ----------
+    R(B.ax, B.ay, B.aw, B.ah, armCol);
+    R(B.ax + B.aw - 1, B.ay, 1, B.ah, M(shade(sleeveless ? pal.skin : pal.suit, -0.35)));
+    R(B.ax, B.ay + B.ah - 3, B.aw, 3, c('skin')); // 手
+    const rx = 40 - B.ax - B.aw;
+    R(rx, B.ay, B.aw, B.ah, armCol);
+    R(rx, B.ay, 1, B.ah, M(shade(sleeveless ? pal.skin : pal.suit, -0.35)));
+    R(rx, B.ay + B.ah - 3, B.aw, 3, c('skin'));
+
+    // 金属臂（冬兵）
+    if (look.weapon === 'gun' && look.suit === '#23232b') {
+      R(rx, B.ay, B.aw, B.ah - 2, c('accent'));
+      R(rx + 1, B.ay + 2, 1, 4, c('suit2'));
+    }
+    // 护腕
+    R(B.ax, B.ay + B.ah - 5, B.aw, 2, c('accentS'));
+    R(rx, B.ay + B.ah - 5, B.aw, 2, c('accentS'));
+
+    // ---------- 脖子 ----------
+    R(18, B.ty - 3, 4, 3, c('skinS'));
+
+    // ---------- 头部 ----------
+    const { hx, hy, hw, hh } = B;
+    const headCovered = ['iron', 'spidey', 'bp', 'ant', 'doom', 'wolvie', 'helmet', 'cyborg'].includes(mask);
+
+    // 后层头发（长发）——先画在头后面，避免吃掉脸颊
+    if (!headCovered && (hairStyle === 'long' || hairStyle === 'wavy')) {
+      const back = M(look.hair || pal.hair);
+      R(hx - 2, hy + 2, 3, hh + 6, back);
+      R(hx + hw - 1, hy + 2, 3, hh + 6, back);
+      if (hairStyle === 'wavy') {
+        R(hx - 3, hy + 8, 2, 6, back);
+        R(hx + hw + 1, hy + 8, 2, 6, back);
+      }
+    }
+    if (hairStyle === 'braid') {
+      const back = M(look.hair || pal.hair);
+      R(hx + hw - 1, hy + 5, 2, 10, back);
+      R(hx + hw, hy + 15, 3, 5, back);
+      R(hx + hw, hy + 15, 3, 1, M(pal.accent));
+      R(hx + hw, hy + 18, 3, 1, M(pal.accent));
+    }
+
+    // 圆角头
+    R(hx + 1, hy, hw - 2, hh, c('skin'));
+    R(hx, hy + 1, hw, hh - 2, c('skin'));
+    // 耳朵
+    if (mask !== 'spidey' && mask !== 'bp' && mask !== 'iron' && mask !== 'doom' && mask !== 'cyborg') {
+      R(hx - 1, hy + 4, 1, 3, c('skinS'));
+      R(hx + hw, hy + 4, 1, 3, c('skinS'));
+    }
+    // 下巴阴影
+    R(hx + 2, hy + hh - 2, hw - 4, 1, c('skinS'));
+
+    // ---------- 面罩 / 头饰 ----------
+    if (mask === 'iron') {
+      // 红色头盔
+      R(hx, hy + 1, hw, hh - 1, c('suit'));
+      R(hx + 1, hy, hw - 2, 1, c('suit'));
+      // 金色面甲
+      R(hx + 2, hy + 2, hw - 4, hh - 3, c('suit2'));
+      R(hx + 3, hy + 1, hw - 6, 1, c('suit2'));
+      R(hx + 2, hy + 2, hw - 4, 1, M(shade(pal.suit2, 0.2)));
+      // 眼缝
+      R(hx + 3, hy + 5, 2, 1, c('glow'));
+      R(hx + 6, hy + 5, 2, 1, c('glow'));
+      // 嘴部格栅
+      R(hx + 4, hy + 8, 2, 1, c('suit2S'));
+      R(hx + 2, hy + 3, 1, 3, c('suit2S'));
+      R(hx + hw - 3, hy + 3, 1, 3, c('suit2S'));
+    } else if (mask === 'spidey') {
+      R(hx + 1, hy, hw - 2, hh, c('suit'));
+      R(hx, hy + 1, hw, hh - 2, c('suit'));
+      const isDP = look.chest === 'none';
+      if (isDP) {
+        R(hx + 1, hy + 3, 4, 5, c('suit2'));
+        R(hx + 5, hy + 3, 4, 5, c('suit2'));
+      }
+      // 大白眼
+      R(hx + 2, hy + 4, 2, 3, c('accent'));
+      R(hx + 6, hy + 4, 2, 3, c('accent'));
+      R(hx + 3, hy + 6, 1, 1, c('suit'));
+      R(hx + 6, hy + 6, 1, 1, c('suit'));
+      R(hx + 1, hy + 4, 1, 2, c('suit2S'));
+      R(hx + hw - 2, hy + 4, 1, 2, c('suit2S'));
+      // 蛛网
+      if (!isDP) {
+        R(hx + 4, hy, 1, 3, c('suitS'));
+        R(hx, hy + 3, hw, 1, c('suitS'));
+      }
+    } else if (mask === 'wolvie') {
+      // 黄色面罩 + 黑色眼罩
+      R(hx + 1, hy, hw - 2, hh - 2, c('suit'));
+      R(hx, hy + 1, hw, hh - 3, c('suit'));
+      R(hx + 1, hy + 3, hw - 2, 3, INK);
+      R(hx + 2, hy + 4, 2, 1, WHITE);
+      R(hx + 6, hy + 4, 2, 1, WHITE);
+      R(hx + 2, hy + 8, hw - 4, 2, c('skin'));
+      R(hx + 4, hy + 9, 2, 1, c('skinD'));
+      R(hx - 1, hy, 2, 5, c('suit'));
+      R(hx + hw - 1, hy, 2, 5, c('suit'));
+    } else if (mask === 'bp') {
+      R(hx + 1, hy, hw - 2, hh, c('suit'));
+      R(hx, hy + 1, hw, hh - 2, c('suit'));
+      R(hx, hy - 2, 2, 3, c('suit'));
+      R(hx + hw - 2, hy - 2, 2, 3, c('suit'));
+      R(hx + 2, hy + 5, 3, 1, c('accent'));
+      R(hx + 5, hy + 5, 3, 1, c('accent'));
+      R(hx + 4, hy + 8, 2, 1, c('suit2S'));
+    } else if (mask === 'doom') {
+      // 绿色兜帽
+      R(hx - 1, hy - 1, hw + 2, 3, c('suit'));
+      R(hx - 2, hy + 2, 2, 7, c('suit'));
+      R(hx + hw, hy + 2, 2, 7, c('suit'));
+      // 金属面罩
+      R(hx, hy + 2, hw, hh - 2, c('accent'));
+      R(hx + 1, hy + 1, hw - 2, 2, c('accent'));
+      R(hx + 2, hy + 5, 3, 2, INK);
+      R(hx + 5, hy + 5, 3, 2, INK);
+      R(hx + 2, hy + 5, 1, 1, c('glow'));
+      R(hx + 7, hy + 5, 1, 1, c('glow'));
+      R(hx + 3, hy + 8, 4, 1, c('accentS'));
+      R(hx + 3, hy + 9, 4, 1, INK);
+      R(hx + 2, hy + 3, 1, 2, c('accentS'));
+      R(hx + hw - 3, hy + 3, 1, 2, c('accentS'));
+    } else if (mask === 'visor') {
+      R(hx, hy + 4, hw, 3, c('suit2'));
+      R(hx + 1, hy + 4, hw - 2, 1, c('accent'));
+      R(hx + 1, hy + 6, hw - 2, 1, c('suit2S'));
+    } else if (mask === 'ant') {
+      R(hx + 1, hy, hw - 2, hh, c('suit'));
+      R(hx, hy + 1, hw, hh - 2, c('suit'));
+      R(hx + 2, hy + 3, hw - 4, 6, c('accent'));
+      R(hx + 3, hy + 5, 2, 1, c('glow'));
+      R(hx + 5, hy + 5, 2, 1, c('glow'));
+      R(hx + 1, hy - 4, 1, 4, c('suit2'));
+      R(hx + hw - 2, hy - 4, 1, 4, c('suit2'));
+      R(hx + 1, hy - 5, 1, 1, c('glow'));
+      R(hx + hw - 2, hy - 5, 1, 1, c('glow'));
+    } else if (mask === 'helmet') {
+      const hc = look.helmet || pal.suit2;
+      R(hx + 1, hy - 1, hw - 2, hh, M(hc));
+      R(hx, hy, hw, hh - 1, M(hc));
+      R(hx + 2, hy + 3, hw - 4, hh - 5, c('skin'));
+      R(hx + 2, hy + 3, hw - 4, 2, c('skinS'));
+      R(hx + 2, hy + 6, 2, 2, INK);
+      R(hx + 6, hy + 6, 2, 2, INK);
+      R(hx + 3, hy + 7, 1, 1, WHITE);
+      R(hx + 7, hy + 7, 1, 1, WHITE);
+      R(hx + 4, hy + 9, 2, 1, c('skinD'));
+      R(hx + hw - 2, hy + 2, 1, 4, c('accent'));
+    } else if (mask === 'crown') {
+      R(hx - 1, hy - 3, hw + 2, 3, c('suit2'));
+      R(hx - 1, hy - 5, 2, 3, c('suit2'));
+      R(hx + hw - 1, hy - 5, 2, 3, c('suit2'));
+      R(hx + 3, hy - 4, 2, 2, c('suit2'));
+      R(hx + hw - 5, hy - 4, 2, 2, c('suit2'));
+    } else if (mask === 'horns') {
+      R(hx, hy - 1, hw, 2, c('accent'));
+      for (let i = 0; i < 4; i++) {
+        R(hx - 1 - i, hy - 2 - i * 2, 2, 3, c('accent'));
+        R(hx + hw - 1 + i, hy - 2 - i * 2, 2, 3, c('accent'));
+      }
+    } else if (mask === 'cyborg') {
+      R(hx + 1, hy, 4, hh, c('accentS'));
+      R(hx + 1, hy + 1, 3, 2, c('suit2S'));
+      R(hx + 1, hy + 5, 2, 1, c('glow'));
+      R(hx + 3, hy + 8, 2, 1, c('suit2S'));
+      R(hx + 5, hy + 5, 2, 1, c('suit'));
+    } else if (mask !== 'none' && mask !== 'eyes') {
+      // 兜底：不处理
+    }
+
+    // 普通脸（未覆盖）
+    if (mask === 'none' || mask === 'eyes') {
+      if (mask === 'eyes') R(hx, hy + 4, hw, 3, c('suit2'));
+      if (look.raccoon) {
+        R(hx + 1, hy + 4, hw - 2, 4, M('#241812'));
+        R(hx + 1, hy + 4, hw - 2, 1, M('#160f0b'));
+      }
+      const eyeY = hy + 5;
+      const eyeCol = look.raccoon ? M('#f0e6d2') : INK;
+      R(hx + 2, eyeY, 2, 2, eyeCol);
+      R(hx + 6, eyeY, 2, 2, eyeCol);
+      R(hx + 3, eyeY, 1, 1, c('glow'));
+      R(hx + 7, eyeY, 1, 1, c('glow'));
+      if (look.hairStyle === 'flame') {
+        R(hx + 2, eyeY, 2, 2, c('accent'));
+        R(hx + 6, eyeY, 2, 2, c('accent'));
+      }
+      R(hx + 4, hy + 8, 2, 1, c('skinD'));
+      if (look.hairStyle === 'spiky') {
+        R(hx + 1, eyeY - 2, 3, 1, c('hairS'));
+        R(hx + 6, eyeY - 2, 3, 1, c('hairS'));
+      }
+    }
+
+    // ---------- 头发 ----------
+    if (!headCovered) {
+      const hc = M(look.hair || pal.hair);
+      const hs = M(shade(look.hair || pal.hair, -0.3));
+      if (hairStyle === 'short') {
+        R(hx, hy - 1, hw, 3, hc);
+        R(hx - 1, hy + 1, 2, 4, hc);
+        R(hx + hw - 1, hy + 1, 2, 4, hc);
+        R(hx + 2, hy - 2, hw - 4, 1, hc);
+        R(hx + hw - 1, hy + 1, 1, 3, hs);
+      } else if (hairStyle === 'spiky') {
+        R(hx, hy - 1, hw, 2, hc);
+        for (let i = 0; i < 5; i++) R(hx + 1 + i * 2, hy - 3 - (i % 2), 2, 3, hc);
+        R(hx - 1, hy + 1, 2, 3, hc);
+        R(hx + hw - 1, hy + 1, 2, 3, hc);
+      } else if (hairStyle === 'long' || hairStyle === 'wavy') {
+        R(hx - 1, hy - 1, hw + 2, 3, hc);
+        R(hx - 2, hy + 1, 3, 7, hc);
+        R(hx + hw - 1, hy + 1, 3, 7, hc);
+        R(hx - 1, hy + 1, 1, 5, hs);
+      } else if (hairStyle === 'bob') {
+        R(hx - 1, hy - 1, hw + 2, 3, hc);
+        R(hx - 2, hy + 1, 3, 7, hc);
+        R(hx + hw - 1, hy + 1, 3, 7, hc);
+        R(hx - 2, hy + 7, 3, 2, hs);
+        R(hx + hw - 1, hy + 7, 3, 2, hs);
+      } else if (hairStyle === 'ponytail') {
+        R(hx, hy - 1, hw, 3, hc);
+        R(hx - 1, hy + 1, 2, 4, hc);
+        R(hx + hw - 1, hy + 1, 2, 3, hc);
+        R(hx + hw + 1, hy + 3, 2, 6, hc);
+        R(hx + hw + 2, hy + 8, 2, 3, hs);
+      } else if (hairStyle === 'braid') {
+        R(hx - 1, hy - 1, hw + 2, 3, hc);
+        R(hx - 2, hy + 1, 2, 6, hc);
+        R(hx + hw, hy + 1, 2, 4, hc);
+      } else if (hairStyle === 'flame') {
+        for (let i = 0; i < 6; i++) {
+          R(hx + i, hy - 3 - (i % 3) * 2, 2, 5 + (i % 2) * 2, M(i % 2 ? '#ffd166' : '#ff6a1f'));
+        }
+        R(hx - 1, hy - 1, hw + 2, 2, M('#ff9a2f'));
+      } else if (hairStyle === 'leaf') {
+        R(hx - 1, hy - 2, hw + 2, 3, M('#4a7a2a'));
+        for (let i = 0; i < 5; i++) {
+          R(hx - 1 + i * 2, hy - 5 - (i % 2) * 2, 3, 3, M(i % 2 ? '#a3e635' : '#6bb52a'));
+        }
+        R(hx, hy - 1, hw, 1, M('#6bb52a'));
+      } else if (hairStyle === 'bald') {
+        R(hx + 2, hy - 1, hw - 4, 1, M(shade(pal.skin, 0.12)));
+      }
+    }
+
+    // ---------- 胸口标志 ----------
+    const cx = 20, cy = B.ty + 6;
+    if (!mono) emblem(ctx, look.chest, cx, cy, pal, R);
+
+    // ---------- 武器 / 手部特效 ----------
+    weapon(ctx, look, pal, B, R, P, c, mono);
+
+    // 幻视额头宝石
+    if (!mono && look.chest === 'gem') {
+      R(hx + 4, hy + 1, 2, 2, '#ffd75e');
+      R(hx + 4, hy + 1, 1, 1, '#fff6c4');
+    }
+
+    // ---------- 特殊材质 ----------
+    if (!mono) {
+      if (look.body === 'bulk' && look.skin === '#d9822b') {
+        // 石头人裂纹
+        for (let i = 0; i < 22; i++) {
+          const x = 10 + Math.floor(hash(i, 3) * 21);
+          const y = 6 + Math.floor(hash(i, 7) * 28);
+          R(x, y, 2, 1, shade(pal.skin, -0.35));
+        }
+      }
+      if (look.hairStyle === 'leaf') {
+        for (let i = 0; i < 12; i++) {
+          const x = 13 + Math.floor(hash(i, 11) * 15);
+          const y = 7 + Math.floor(hash(i, 13) * 28);
+          R(x, y, 1, 3, shade(pal.skin, -0.3));
+        }
+      }
+      if (look.body === 'small' && look.skin === '#8a5a3b') {
+        // 火箭尾巴
+        R(28, 28, 7, 2, c('skin'));
+        R(33, 26, 2, 4, c('skin'));
+        R(35, 25, 2, 3, shadeless(pal.skin, -0.3));
+        R(28, 28, 3, 1, c('suit2'));
+        R(31, 28, 2, 1, c('suit2'));
+      }
+    }
+
+    // 高光（非描边层）
+    if (!mono) {
+      ctx.globalAlpha = 0.35;
+      R(B.tx + 1, B.ty + 2, 1, B.th - 4, c('accent'));
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  function shadeless(h, p) { return shade(h, p); }
+
+  function emblem(ctx, kind, cx, cy, pal, R) {
+    if (!kind || kind === 'none') return;
+    const a = pal.accent, s = pal.suit2, g = pal.glow;
+    if (kind === 'star') {
+      R(cx - 1, cy - 4, 2, 8, a);
+      R(cx - 4, cy - 2, 8, 2, a);
+      R(cx - 3, cy + 1, 6, 1, a);
+      R(cx - 4, cy + 2, 8, 1, a);
+      R(cx - 2, cy + 3, 4, 1, a);
+    } else if (kind === 'arc') {
+      R(cx - 1, cy - 2, 3, 4, pal.suit2);
+      R(cx - 2, cy - 1, 5, 2, pal.suit2);
+      R(cx - 1, cy - 1, 3, 2, g);
+      R(cx, cy, 1, 1, '#ffffff');
+    } else if (kind === '4') {
+      R(cx - 2, cy - 4, 1, 5, a);
+      R(cx + 1, cy - 4, 1, 8, a);
+      R(cx - 3, cy + 1, 6, 1, a);
+      R(cx - 3, cy - 4, 1, 5, a);
+    } else if (kind === 's') {
+      R(cx - 2, cy - 4, 5, 1, a);
+      R(cx - 3, cy - 3, 1, 3, a);
+      R(cx - 2, cy, 5, 1, a);
+      R(cx + 2, cy + 1, 1, 3, a);
+      R(cx - 3, cy + 3, 6, 1, a);
+    } else if (kind === 'x') {
+      for (let i = 0; i < 5; i++) {
+        R(cx - 4 + i, cy - 4 + i, 2, 2, a);
+        R(cx + 2 - i, cy - 4 + i, 2, 2, a);
+      }
+    } else if (kind === 'spider') {
+      R(cx - 1, cy - 1, 2, 3, '#141018');
+      for (let i = 1; i <= 3; i++) {
+        R(cx - 1 - i, cy - i, 1, 1, '#141018');
+        R(cx + 1 + i, cy - i, 1, 1, '#141018');
+        R(cx - 1 - i, cy + i, 1, 1, '#141018');
+        R(cx + 1 + i, cy + i, 1, 1, '#141018');
+      }
+    } else if (kind === 'panther') {
+      R(cx - 2, cy - 2, 5, 4, a);
+      R(cx - 2, cy - 3, 1, 1, a);
+      R(cx + 2, cy - 3, 1, 1, a);
+      R(cx - 1, cy, 1, 1, s);
+      R(cx + 1, cy, 1, 1, s);
+    } else if (kind === 'gem') {
+      R(cx - 1, cy - 2, 2, 4, '#ffd75e');
+      R(cx, cy - 1, 1, 2, '#fff6c4');
+    } else if (kind === 'phoenix') {
+      R(cx - 1, cy - 3, 2, 6, '#ffb15e');
+      R(cx - 3, cy - 1, 2, 3, '#ff7a2f');
+      R(cx + 2, cy - 1, 2, 3, '#ff7a2f');
+      R(cx - 2, cy + 2, 5, 2, '#ff4b2f');
+    } else if (kind === 'a') {
+      R(cx - 3, cy - 4, 1, 8, a);
+      R(cx + 2, cy - 4, 1, 8, a);
+      R(cx - 2, cy - 4, 1, 2, a);
+      R(cx + 1, cy - 4, 1, 2, a);
+      R(cx - 2, cy - 1, 4, 1, a);
+    } else if (kind === 'bolt') {
+      R(cx + 1, cy - 4, 2, 3, a);
+      R(cx, cy - 1, 3, 2, a);
+      R(cx - 2, cy + 1, 3, 3, a);
+    }
+  }
+
+  function weapon(ctx, look, pal, B, R, P, c, mono) {
+    const w = look.weapon;
+    if (!w) return;
+    const M = col => mono || col;
+    const a = M(pal.accent), g = M(pal.glow), s = M(pal.suit2), su = M(pal.suit);
+    if (w === 'shield') {
+      // 左手圆盾
+      const cx = 6, cy = 22;
+      for (let r = 6; r >= 0; r--) {
+        const col = r === 6 ? su : r === 5 ? a : r === 4 ? su : r === 3 ? a : r === 2 ? s : a;
+        for (let y = -r; y <= r; y++) {
+          const ww = Math.floor(Math.sqrt(r * r - y * y));
+          R(cx - ww, cy + y, ww * 2 + 1, 1, col);
+        }
+      }
+      R(cx - 1, cy - 2, 2, 4, a);
+      R(cx - 2, cy - 1, 4, 2, a);
+    } else if (w === 'hammer') {
+      R(34, 12, 3, 12, M(shade(pal.skin, -0.1)));
+      R(31, 8, 9, 5, s);
+      R(32, 8, 7, 1, M(shade(pal.suit2, 0.3)));
+      R(33, 13, 5, 1, M(shade(pal.suit2, -0.3)));
+    } else if (w === 'bow') {
+      for (let i = 0; i < 11; i++) {
+        const y = 17 + i;
+        const x = 8 - Math.round(Math.sin((i / 10) * Math.PI) * 3);
+        R(x, y, 1, 1, s);
+      }
+      R(8, 17, 1, 11, a);
+    } else if (w === 'gun') {
+      R(31, 25, 7, 2, s);
+      R(31, 27, 3, 3, s);
+      R(36, 25, 2, 1, a);
+    } else if (w === 'claws') {
+      for (let i = 0; i < 3; i++) {
+        R(4, 26 + i * 2, 6, 1, a);
+        R(3, 26 + i * 2, 1, 1, M('#ffffff'));
+      }
+    } else if (w === 'sword') {
+      for (let i = 0; i < 10; i++) R(31 + Math.floor(i / 2), 10 + i, 2, 1, a);
+      R(30, 10, 4, 1, s);
+      R(33, 19, 2, 2, s);
+    } else if (w === 'staff') {
+      R(34, 8, 2, 24, M(shade(pal.skin, -0.15)));
+      R(33, 6, 4, 4, g);
+      R(34, 7, 2, 2, M('#ffffff'));
+    } else if (w === 'cards') {
+      for (let i = 0; i < 3; i++) {
+        R(5 + i, 28 - i, 3, 4, M(i === 1 ? '#ff7ae0' : pal.accent));
+      }
+    } else if (w === 'rings') {
+      for (let i = 0; i < 3; i++) R(3, 22 + i * 3, 7, 2, M('#e8c46a'));
+      R(4, 22, 5, 1, M('#fff3c4'));
+    } else if (w === 'orb') {
+      R(33, 24, 4, 4, g);
+      R(34, 25, 2, 2, M('#ffffff'));
+    } else if (w === 'gauntlet') {
+      R(6, 25, 5, 5, M('#c9a92e'));
+      R(6, 26, 1, 1, M('#a3e635'));
+      R(8, 27, 1, 1, M('#a3e635'));
+      R(10, 28, 1, 1, M('#a3e635'));
+    }
+  }
+
+  window.Sprite = { draw, palette, BODY };
+})();
+
+
+/* 8 轴雷达图（SVG） */
+(function () {
+  const CX = 180, CY = 158, R = 112;
+
+  function pt(angle, radius) {
+    const a = (angle - 90) * Math.PI / 180;
+    return [CX + Math.cos(a) * radius, CY + Math.sin(a) * radius];
+  }
+
+  function polygon(values, radius) {
+    return values.map((v, i) => {
+      const [x, y] = pt(i * 45, radius * (Math.max(0, Math.min(100, v)) / 100));
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    }).join(' ');
+  }
+
+  function render(dims, scores) {
+    const grid = [0.25, 0.5, 0.75, 1].map(k => {
+      const p = dims.map((_, i) => pt(i * 45, R * k).map(n => n.toFixed(1)).join(',')).join(' ');
+      return `<polygon class="radar-grid" points="${p}" ${k === 1 ? 'stroke-opacity=".18"' : ''}/>`;
+    }).join('');
+
+    const axes = dims.map((_, i) => {
+      const [x, y] = pt(i * 45, R);
+      return `<line class="radar-axis" x1="${CX}" y1="${CY}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`;
+    }).join('');
+
+    const labels = dims.map((d, i) => {
+      const [x, y] = pt(i * 45, R + 25);
+      const c = Math.cos((i * 45 - 90) * Math.PI / 180);
+      const s = Math.sin((i * 45 - 90) * Math.PI / 180);
+      const anchor = c > 0.35 ? 'start' : c < -0.35 ? 'end' : 'middle';
+      const dy = s > 0.7 ? 9 : s < -0.7 ? -4 : 3;
+      return `<text class="radar-label" x="${x.toFixed(1)}" y="${(y + dy).toFixed(1)}" text-anchor="${anchor}">${d.cn}</text>
+        <text class="radar-val" x="${x.toFixed(1)}" y="${(y + dy + 11).toFixed(1)}" text-anchor="${anchor}">${scores[i]}</text>`;
+    }).join('');
+
+    const dots = dims.map((d, i) => {
+      const [x, y] = pt(i * 45, R * (Math.max(0, Math.min(100, scores[i])) / 100));
+      return `<circle class="radar-dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.2"/>`;
+    }).join('');
+
+    return `<svg viewBox="0 0 360 336" role="img" aria-label="人格八维雷达图">
+      <defs>
+        <radialGradient id="rg" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="var(--accent)" stop-opacity=".42"/>
+          <stop offset="100%" stop-color="var(--accent)" stop-opacity=".10"/>
+        </radialGradient>
+      </defs>
+      <circle cx="${CX}" cy="${CY}" r="${R + 14}" fill="none" stroke="rgba(255,255,255,.05)"/>
+      ${grid}${axes}
+      <polygon class="radar-poly radar-shape" points="${polygon(scores, R)}" fill="url(#rg)"/>
+      ${dots}
+      ${labels}
+    </svg>`;
+  }
+
+  window.Radar = { render, pt, polygon };
+})();
+
+
+/* 应用层 */
+(function () {
+  const E = window.Engine;
+  const { DIMS, HEROES, QUESTIONS, FACTION, HERO_BY_ID } = E;
+  const app = document.getElementById('app');
+  const TOTAL = QUESTIONS.length;
+
+  const state = {
+    screen: 'home',
+    index: 0,
+    answers: new Array(TOTAL).fill(null),
+    result: null,
+    locked: false,
+    filter: 'all',
+    modal: null,
+    tick: null,
+    timer: null
+  };
+
+  const $ = (s, r = app) => r.querySelector(s);
+  const $$ = (s, r = app) => Array.from(r.querySelectorAll(s));
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const pad = n => String(n).padStart(2, '0');
+
+  function heroCanvas(hero, size = 160, cls = '', aura = false, act = true) {
+    const attr = act ? ` data-act="hero" data-id="${hero.id}"` : '';
+    return `<canvas class="${cls}" data-hero="${hero.id}" data-size="${size}" width="${size}" height="${size}" data-aura="${aura ? 1 : 0}"${attr}></canvas>`;
+  }
+
+  function paint(root = app) {
+    $$('canvas[data-hero]', root).forEach(cv => {
+      const hero = HERO_BY_ID[cv.dataset.hero];
+      if (!hero) return;
+      const size = parseInt(cv.dataset.size, 10) || 160;
+      cv.width = size; cv.height = size;
+      window.Sprite.draw(cv.getContext('2d'), hero, size, { aura: cv.dataset.aura !== '0' });
+    });
+  }
+
+  function setScreen(name, html, opts = {}) {
+    if (state.tick) { clearInterval(state.tick); state.tick = null; }
+    if (state.timer) { clearTimeout(state.timer); state.timer = null; }
+    state.screen = name;
+    app.innerHTML = html;
+    if (!opts.keepScroll) window.scrollTo(0, 0);
+    paint();
+    document.documentElement.style.setProperty('--accent', opts.accent || '#ff2e4d');
+  }
+
+  /* ---------------- 首页 ---------------- */
+  function renderHome() {
+    const showcaseIds = ['ironman', 'cap', 'thor', 'wanda', 'wolverine', 'doom', 'spiderman', 'jean', 'loki', 'rocket', 'professorx', 'sentry'];
+    const cells = showcaseIds.map(id => {
+      const h = HERO_BY_ID[id];
+      return `<button class="sprite-cell" data-act="hero" data-id="${h.id}" aria-label="${esc(h.name)}">${heroCanvas(h, 112, '', false, false)}</button>`;
+    }).join('');
+    const fallback = localStorage.getItem('doomsday.lastHero');
+    const last = fallback && HERO_BY_ID[fallback] ? HERO_BY_ID[fallback] : null;
+
+    setScreen('home', `
+      <section class="screen home">
+        <div class="topbar">
+          <div class="brand">
+            <div class="brand-mark">${avatarMark()}</div>
+            <div class="brand-txt">DOOMSDAY<small>PERSONALITY SCAN</small></div>
+          </div>
+          <div class="top-note">FAN-MADE · 2026<br>非官方 · 娱乐向</div>
+        </div>
+
+        <div class="hero">
+          <div class="doom-bg">DOOMSDAY</div>
+          <div class="kicker">AVENGERS: DOOMSDAY / 人格频谱</div>
+          <h1>你是<br><span class="grad">哪一个</span><br><span class="solid">英雄</span><span class="q">？</span></h1>
+          <p class="lede">30 道情境题，8 维人格频谱，<b>46 位</b>英雄与反派。<br>测出你的频率，以及<em>那个不该被唤醒的人</em>。</p>
+        </div>
+
+        <div class="showcase">
+          <div class="marquee">
+            <div class="marquee-track idle-track">${cells}${cells}</div>
+          </div>
+        </div>
+
+        <div class="hero-cta">
+          <button class="btn btn-primary" data-act="start">开始扫描我的多元宇宙 <span aria-hidden="true">→</span></button>
+          <div class="cta-sub"><span>约 3 分钟</span><span>·</span><span>30 题</span><span>·</span><span>无需登录</span></div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><b>46</b><span>位角色 / 5 大阵营</span></div>
+          <div class="stat"><b>8</b><span>维人格频谱</span></div>
+          <div class="stat"><b>30</b><span>道情境题</span></div>
+        </div>
+
+        <div class="spectrum">
+          <div class="spec-head"><span>THE 8 AXES</span><span>EVERYONE HAS A SHAPE</span></div>
+          <div class="axes">
+            ${DIMS.map(d => `<div class="axis"><b>${d.cn}</b><span>${d.en}</span></div>`).join('')}
+          </div>
+        </div>
+
+        <div class="flow">
+          <div class="flow-item"><b>01</b><div><strong>先回答，别分析</strong><p>30 个具体情境。第一反应通常比“正确答案”更接近你。</p></div></div>
+          <div class="flow-item"><b>02</b><div><strong>让频谱长出形状</strong><p>八个维度不会给你打分，只会暴露你把力气花在哪。</p></div></div>
+          <div class="flow-item"><b>03</b><div><strong>认领一个坐标</strong><p>46 位角色里，有人和你的形状几乎重合。包括反派。</p></div></div>
+        </div>
+
+        <blockquote class="quote-block">“你不是被分类，<br>你只是终于被认出来了。”</blockquote>
+
+        <div class="home-foot">
+          <div class="rule"></div>
+          <p>角色范围以《复仇者联盟5：毁灭日》已知阵容为骨架，补入 X 战警、神奇四侠与多元宇宙支线。<br>本测试为同人娱乐，与漫威官方无关。</p>
+          <div class="home-actions">
+            <button class="btn btn-ghost btn-sm" data-act="gallery">先看 46 位角色图鉴</button>
+            ${last ? `<button class="btn btn-ghost btn-sm" data-act="start">上次：${esc(last.name)} · 重测</button>` : `<button class="btn btn-ghost btn-sm" data-act="start">直接开始</button>`}
+          </div>
+        </div>
+      </section>
+      ${desktopNote()}
+    `);
+  }
+
+  function avatarMark() {
+    return `<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+      <path d="M9 1 16 5v8l-7 4-7-4V5z" fill="none" stroke="#ff2e4d" stroke-width="1.4"/>
+      <path d="M5 12 9 4l4 8M6.6 9.4h4.8" fill="none" stroke="#ffce5c" stroke-width="1.4" stroke-linecap="square"/>
+    </svg>`;
+  }
+
+  function desktopNote() {
+    return `<aside class="desktop-note">
+      <div class="k">MULTIVERSE PERSONALITY INDEX</div>
+      <div class="t">WHO<br>ARE<br>YOU?</div>
+      <div class="d">8 条轴，46 个坐标。<br>你不是被分类，你只是终于被认出来了。</div>
+    </aside>`;
+  }
+
+  /* ---------------- 答题 ---------------- */
+  function renderQuiz() {
+    const q = QUESTIONS[state.index];
+    const selected = state.answers[state.index];
+    const pct = ((state.index) / TOTAL) * 100;
+    setScreen('quiz', `
+      <section class="screen quiz">
+        <div class="quiz-head">
+          <div class="quiz-nav">
+            <button class="icon-btn" data-act="back" aria-label="上一题" ${state.index === 0 ? 'disabled' : ''}>${iconBack()}</button>
+            <div class="qcount"><b>${pad(state.index + 1)}</b> / ${pad(TOTAL)}</div>
+            <button class="icon-btn" data-act="home" aria-label="退出">${iconClose()}</button>
+          </div>
+          <div class="progress"><i style="width:${pct}%"></i></div>
+        </div>
+        <div class="qbody">
+          <div class="qtag">${esc(q.tag)}</div>
+          <h1 class="qtext">${esc(q.q)}</h1>
+          <div class="opts" role="listbox" aria-label="选项">
+            ${q.options.map((o, i) => `
+              <button class="opt ${selected === i ? 'sel' : ''}" data-act="opt" data-i="${i}" role="option" aria-selected="${selected === i}">
+                <span class="key">${'ABCD'[i]}</span>
+                <span class="txt">${esc(o.t)}</span>
+              </button>`).join('')}
+          </div>
+          <div class="qfoot"><span>选最像你的那个，不用想太久</span><span>${pad(state.index + 1)}/${TOTAL}</span></div>
+        </div>
+        <div class="qmark" aria-hidden="true">${pad(state.index + 1)}</div>
+      </section>`);
+    requestAnimationFrame(() => {
+      const bar = $('.progress i');
+      if (bar) bar.style.width = ((state.index + 1) / TOTAL * 100) + '%';
+    });
+  }
+
+  function choose(i) {
+    if (state.locked) return;
+    state.locked = true;
+    state.answers[state.index] = i;
+    $$('.opt').forEach((el, k) => {
+      el.classList.toggle('sel', k === i);
+      el.setAttribute('aria-selected', String(k === i));
+    });
+    if (navigator.vibrate) try { navigator.vibrate(8); } catch (e) {}
+    state.timer = setTimeout(() => {
+      state.locked = false;
+      if (state.index < TOTAL - 1) {
+        state.index += 1;
+        renderQuiz();
+      } else {
+        renderAnalyzing();
+      }
+    }, 240);
+  }
+
+  /* ---------------- 分析 ---------------- */
+  function renderAnalyzing() {
+    const pool = HEROES.slice().sort(() => Math.random() - 0.5).slice(0, 9);
+    setScreen('analyze', `
+      <section class="screen analyze">
+        <div class="scan-top">MATCHING PROTOCOL / 2026</div>
+        <div class="scan-stage">
+          <div class="scan-ring"></div><div class="scan-ring"></div><div class="scan-ring"></div>
+          <div class="scan-core"></div>
+          <div class="scan-grid">
+            ${pool.map(h => heroCanvas(h, 80, '', false, false)).join('')}
+          </div>
+          <div class="scan-line"></div>
+        </div>
+        <div class="scan-txt">MULTIVERSE FREQUENCY MATCHING</div>
+        <div class="scan-num" id="scanNum">00<span style="font-size:22px">%</span></div>
+        <div class="scan-sub" id="scanSub">正在读取你的 8 维频谱…</div>
+        <div class="scan-bottom">请保持在线 · 46 份人格样本比对中</div>
+      </section>`);
+
+    const start = performance.now();
+    const duration = 2350;
+    const steps = [
+      [0, '正在读取你的 8 维频谱…'],
+      [28, '比对 46 份角色人格样本…'],
+      [62, '排除 42 个低匹配坐标…'],
+      [88, '锁定多元宇宙共振点…']
+    ];
+    state.tick = setInterval(() => {
+      const t = Math.min(1, (performance.now() - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const num = Math.round(eased * 100);
+      const numEl = document.getElementById('scanNum');
+      const subEl = document.getElementById('scanSub');
+      if (numEl) numEl.innerHTML = String(num).padStart(2, '0') + '<span style="font-size:22px">%</span>';
+      if (subEl) {
+        let txt = steps[0][1];
+        steps.forEach(([at, s]) => { if (num >= at) txt = s; });
+        if (subEl.textContent !== txt) subEl.textContent = txt;
+      }
+      if (t >= 1) {
+        clearInterval(state.tick); state.tick = null;
+        state.result = E.buildResult(state.answers);
+        try { localStorage.setItem('doomsday.lastHero', state.result.hero.id); } catch (e) {}
+        renderResult();
+      }
+    }, 40);
+  }
+
+  const HIGH_PHRASE = {
+    mind: '你习惯先看懂系统，再动手',
+    will: '你认定的事，很难被劝退',
+    heart: '你先接住人，再解决问题',
+    force: '你相信有些门只能用撞的',
+    order: '你把规则当成骨架，而不是束缚',
+    team: '你愿意把后背交给别人',
+    risk: '你先跳，再找落点',
+    charm: '你天生知道怎么让人记住你'
+  };
+  const LOW_PHRASE = {
+    mind: '你不太爱把每一步都推演清楚',
+    will: '你的续航不如爆发',
+    heart: '你习惯把情绪折好收起来',
+    force: '你不喜欢正面硬刚',
+    order: '你对规则的耐心很低',
+    team: '你更信自己',
+    risk: '你偏好确定',
+    charm: '你不爱解释自己'
+  };
+
+  function insightText(r) {
+    const a = r.topDims[0], b = r.topDims[1], low = r.lowDim;
+    return `你的频谱最突出的是「${a.cn} × ${b.cn}」：${HIGH_PHRASE[a.key]}，${HIGH_PHRASE[b.key]}。最低的是「${low.cn}」——${LOW_PHRASE[low.key]}。这套组合把你推到了${r.hero.name}的坐标上。`;
+  }
+
+  /* ---------------- 结果 ---------------- */
+  function renderResult() {
+    const r = state.result;
+    const h = r.hero;
+    const fc = r.faction.color;
+    const circ = 2 * Math.PI * 108;
+    const off = circ * (1 - r.sim / 100);
+    const alt = r.alt;
+
+    setScreen('result', `
+      <section class="screen result" style="--accent:${fc}">
+        <div class="res-top">
+          <button class="icon-btn" data-act="home" aria-label="返回首页">${iconBack()}</button>
+          <div class="res-badge"><span class="chip-dot" style="background:${fc};box-shadow:0 0 10px ${fc}"></span>${esc(r.label)}</div>
+          <button class="icon-btn" data-act="gallery" aria-label="角色图鉴">${iconGrid()}</button>
+        </div>
+
+        <div class="hero-panel">
+          <div class="portrait-wrap">
+            <svg class="portrait-ring" viewBox="0 0 240 240" aria-hidden="true">
+              <circle cx="120" cy="120" r="108" stroke="rgba(255,255,255,.10)"/>
+              <circle cx="120" cy="120" r="108" stroke="${fc}" stroke-linecap="round"
+                stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"
+                transform="rotate(-90 120 120)" style="filter:drop-shadow(0 0 8px ${fc})"/>
+            </svg>
+            <div class="portrait-glow"></div>
+            ${heroCanvas(h, 240, '', false, false)}
+            <div class="match-num"><b>${r.sim}<small style="font-size:14px">%</small></b><span>MATCH</span></div>
+          </div>
+
+          <div class="res-name">
+            <div class="en">${esc(h.en)}</div>
+            <h2>${esc(h.name)}</h2>
+            <div class="real">${esc(h.real)}</div>
+          </div>
+          <div class="res-chips">
+            <span class="chip res-faction">${esc(r.faction.name)}</span>
+            <span class="chip">${esc(h.role)}</span>
+            <span class="chip">${esc(r.vibe)}</span>
+          </div>
+          <p class="tagline">${esc(h.tag)}</p>
+        </div>
+
+        <div class="section">
+          <div class="section-h"><h3>人格频谱</h3><span>8 AXIS / 0—100</span></div>
+          <div class="radar-box">${window.Radar.render(DIMS, r.scores)}</div>
+          <div class="dims">
+            ${DIMS.map((d, i) => `
+              <div class="dim-item">
+                <div class="dim-top"><span>${d.cn}</span><b>${r.scores[i]}</b></div>
+                <div class="dim-bar"><i data-w="${r.scores[i]}"></i></div>
+              </div>`).join('')}
+          </div>
+          <p class="insight"><b>为什么是你</b>${esc(insightText(r))}</p>
+        </div>
+
+        <div class="power-card">
+          <div class="power-title"><span class="power-badge">${iconBolt()}</span>YOUR SUPERPOWER</div>
+          <h4>${esc(h.power)}<span>：</span>${esc(h.powerText)}</h4>
+          <div class="bolt">${bigBolt()}</div>
+        </div>
+
+        <div class="section">
+          <div class="section-h"><h3>你的待唤醒特质</h3><span>3 TRAITS</span></div>
+          <div class="traits">
+            ${h.traits.map((t, i) => `<div class="trait"><b>${i + 1}</b><p>${esc(t)}</p></div>`).join('')}
+          </div>
+          <p class="weak"><b style="color:${fc}">你的裂缝 · ${esc(r.lowDim.cn)}</b><br>${esc(r.weakness)}</p>
+        </div>
+
+        <div class="section">
+          <div class="section-h"><h3>多元宇宙关系网</h3><span>RELATIONS</span></div>
+          <div class="duo">
+            <div class="duo-card">
+              ${heroCanvas(r.rival, 92, '', false, false)}
+              <div><small>你的宿敌</small><b>${esc(r.rival.name)}</b><em>频率相斥</em></div>
+            </div>
+            <div class="duo-card">
+              ${heroCanvas(r.partner, 92, '', false, false)}
+              <div><small>互补坐标</small><b>${esc(r.partner.name)}</b><em>${r.partnerSim}% 互补</em></div>
+            </div>
+          </div>
+          <div class="alt-label">其他高同频角色</div>
+          <div class="alts">
+            ${alt.map(a => `
+              <div class="alt">
+                ${heroCanvas(a.hero, 76, '', false, false)}
+                <div class="nm">${esc(a.hero.name)}<small>${esc(a.hero.en)}</small></div>
+                <div class="pct">${a.sim}%</div>
+              </div>`).join('')}
+          </div>
+        </div>
+
+        <div class="res-actions">
+          <button class="btn btn-primary wide" data-act="save-card">保存结果卡 · 发小红书</button>
+          <button class="btn btn-ghost btn-sm" data-act="copy">复制文案</button>
+          <button class="btn btn-ghost btn-sm" data-act="retest">再测一次</button>
+          <button class="btn btn-ghost btn-sm" data-act="gallery" style="grid-column:1/-1">查看全部 46 位角色</button>
+        </div>
+        <div class="disclaimer">人格测试不是判决书。你比任何一个坐标都复杂。<br>角色版权归 MARVEL 所有 · 本页面为同人娱乐作品</div>
+      </section>`);
+
+    requestAnimationFrame(() => {
+      $$('.dim-bar i').forEach(el => { el.style.width = (el.dataset.w || 0) + '%'; });
+    });
+  }
+
+  /* ---------------- 图鉴 ---------------- */
+  function renderGallery(keepScroll) {
+    const factions = [{ key: 'all', name: '全部', color: '#ff2e4d' }].concat(
+      Object.keys(FACTION).map(k => ({ key: k, name: FACTION[k].name, color: FACTION[k].color }))
+    );
+    setScreen('gallery', `
+      <section class="screen gallery">
+        <div class="res-top">
+          <button class="icon-btn" data-act="home" aria-label="返回首页">${iconBack()}</button>
+          <div class="kicker" style="letter-spacing:.2em">ROSTER / 46</div>
+          <button class="icon-btn" data-act="retest" aria-label="开始测试">${iconBolt()}</button>
+        </div>
+        <div class="gal-head">
+          <div class="kicker" style="color:var(--red)">MULTIVERSE ROSTER</div>
+          <h1>46 位角色<br>人格图鉴</h1>
+          <p>点开任意一位，看看他的频谱。也许你会先认出自己。</p>
+        </div>
+        <div class="filters">
+          ${factions.map(f => `<button class="filter ${state.filter === f.key ? 'on' : ''}" data-act="filter" data-f="${f.key}" style="${state.filter === f.key ? `border-color:${f.color};color:${f.color};background:${f.color}18` : ''}">${f.name}</button>`).join('')}
+        </div>
+        <div class="gal-grid" id="galGrid">${gridHTML()}</div>
+        <div class="disclaimer">按《复联5：毁灭日》已知阵容整理，含 X 战警 / 神奇四侠 / 银河护卫队 / 多元宇宙反派。</div>
+      </section>${desktopNote()}`, { keepScroll: true, accent: '#8b5cf6' });
+  }
+
+  function gridHTML() {
+    const list = HEROES.filter(h => state.filter === 'all' || h.faction === state.filter);
+    return list.map(h => {
+      const fc = FACTION[h.faction].color;
+      return `<button class="gcard" data-act="hero" data-id="${h.id}" style="--fc:${fc}">
+        ${heroCanvas(h, 120, '', false, false)}
+        <b>${esc(h.name)}</b><small>${esc(h.en)}</small>
+      </button>`;
+    }).join('');
+  }
+
+  function openHero(id) {
+    const h = HERO_BY_ID[id];
+    if (!h) return;
+    const fc = FACTION[h.faction].color;
+    const old = $('.modal-mask');
+    if (old) old.remove();
+    document.body.insertAdjacentHTML('beforeend', `
+      <div class="modal-mask" data-act="close-modal">
+        <div class="modal" role="dialog" aria-modal="true" style="--fc:${fc};--accent:${fc}">
+          <div class="modal-grab"></div>
+          <button class="icon-btn modal-close" data-act="close-modal" aria-label="关闭">${iconClose()}</button>
+          <div class="modal-hero">
+            ${heroCanvas(h, 208, '', false, false)}
+            <div>
+              <div class="en" style="font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.18em;color:${fc}">${esc(h.en)}</div>
+              <h3>${esc(h.name)}</h3>
+              <p>${esc(h.tag)}</p>
+            </div>
+          </div>
+          <div class="modal-stats">
+            ${DIMS.map((d, i) => `<div class="modal-stat">${d.cn} ${h.stats[i]}<div class="bar"><i style="width:${h.stats[i]}%"></i></div></div>`).join('')}
+          </div>
+          <div style="margin-top:14px;padding:12px;border-radius:12px;background:${fc}12;border:1px solid ${fc}30">
+            <div style="font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.16em;color:${fc}">CORE POWER</div>
+            <div style="font-size:16px;font-weight:800;margin-top:4px">${esc(h.power)}</div>
+            <div style="font-size:11.5px;color:var(--muted);line-height:1.65;margin-top:4px">${esc(h.powerText)}</div>
+          </div>
+          <button class="btn btn-primary btn-block" style="margin-top:12px" data-act="retest">测测我像不像 ${esc(h.name)}</button>
+        </div>
+      </div>`);
+    document.body.style.overflow = 'hidden';
+    paint(document.querySelector('.modal-mask'));
+    state.modal = id;
+  }
+
+  function closeModal() {
+    const m = $('.modal-mask');
+    if (m) m.remove();
+    document.body.style.overflow = '';
+    state.modal = null;
+  }
+
+  /* ---------------- 分享卡 ---------------- */
+  function makeShareCard(r) {
+    const W = 1080, H = 1440;
+    const cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    const g = cv.getContext('2d');
+
+    const bg = g.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#0a0614');
+    bg.addColorStop(0.45, '#120a22');
+    bg.addColorStop(1, '#07050d');
+    g.fillStyle = bg; g.fillRect(0, 0, W, H);
+
+    // 光晕
+    const glow = g.createRadialGradient(W / 2, 330, 20, W / 2, 330, 520);
+    glow.addColorStop(0, hexA(r.faction.color, 0.32));
+    glow.addColorStop(1, hexA(r.faction.color, 0));
+    g.fillStyle = glow; g.fillRect(0, 0, W, 800);
+
+    // 网格
+    g.strokeStyle = 'rgba(255,255,255,.035)'; g.lineWidth = 1;
+    for (let x = 0; x < W; x += 60) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
+    for (let y = 0; y < H; y += 60) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+
+    // 顶部
+    g.fillStyle = 'rgba(255,255,255,.55)';
+    g.font = '700 22px ui-monospace, monospace';
+    g.textAlign = 'left';
+    g.fillText('AVENGERS: DOOMSDAY', 64, 84);
+    g.fillStyle = 'rgba(255,255,255,.30)';
+    g.font = '400 18px ui-monospace, monospace';
+    g.fillText('PERSONALITY FREQUENCY / FAN-MADE', 64, 114);
+
+    g.textAlign = 'right';
+    g.fillStyle = r.faction.color;
+    g.font = '900 34px "Arial Black", sans-serif';
+    g.fillText(`${r.sim}% MATCH`, W - 64, 88);
+    g.fillStyle = 'rgba(255,255,255,.35)';
+    g.font = '400 16px ui-monospace, monospace';
+    g.fillText(r.label, W - 64, 116);
+
+    // 像素形象
+    const sc = document.createElement('canvas'); sc.width = 40; sc.height = 40;
+    window.Sprite.draw(sc.getContext('2d'), r.hero, 40, { aura: false });
+    g.imageSmoothingEnabled = false;
+    const S = 400;
+    g.drawImage(sc, (W - S) / 2, 140, S, S);
+
+    // 名字
+    g.textAlign = 'center';
+    g.fillStyle = '#fff';
+    g.font = '900 92px "Arial Black", "PingFang SC", "Microsoft YaHei", sans-serif';
+    g.fillText(r.hero.name, W / 2, 660);
+    g.fillStyle = r.faction.color;
+    g.font = '700 22px ui-monospace, monospace';
+    g.fillText(`${r.hero.en}  ·  ${r.hero.real}`, W / 2, 700);
+
+    // 阵营 / 氛围
+    g.fillStyle = 'rgba(255,255,255,.55)';
+    g.font = '600 24px "PingFang SC", "Microsoft YaHei", sans-serif';
+    g.fillText(`${r.faction.name}  ·  ${r.hero.role}  ·  ${r.vibe}`, W / 2, 740);
+
+    g.strokeStyle = hexA(r.faction.color, 0.35);
+    g.beginPath(); g.moveTo(120, 770); g.lineTo(W - 120, 770); g.stroke();
+
+    // 核心力量
+    g.textAlign = 'left';
+    g.fillStyle = r.faction.color;
+    g.font = '700 18px ui-monospace, monospace';
+    g.fillText('YOUR SUPERPOWER', 90, 820);
+    g.fillStyle = '#fff';
+    g.font = '900 40px "PingFang SC", "Microsoft YaHei", sans-serif';
+    g.fillText(r.hero.power, 90, 872);
+    g.fillStyle = 'rgba(255,255,255,.72)';
+    g.font = '400 24px "PingFang SC", "Microsoft YaHei", sans-serif';
+    wrapText(g, r.hero.powerText, 90, 914, W - 180, 36, 2);
+
+    // 雷达
+    drawRadar(g, r, W / 2, 1090, 118);
+
+    // 底部
+    g.textAlign = 'center';
+    g.fillStyle = 'rgba(255,255,255,.32)';
+    g.font = '400 19px ui-monospace, monospace';
+    g.fillText('30 QUESTIONS · 8 AXES · 46 CHARACTERS', W / 2, 1346);
+    g.fillStyle = 'rgba(255,255,255,.55)';
+    g.font = '600 22px "PingFang SC", "Microsoft YaHei", sans-serif';
+    g.fillText('你是哪一个？', W / 2, 1384);
+    return cv;
+  }
+
+  function drawRadar(g, r, cx, cy, R) {
+    const n = 8;
+    const pt = (i, rad) => {
+      const a = (i * 45 - 90) * Math.PI / 180;
+      return [cx + Math.cos(a) * rad, cy + Math.sin(a) * rad];
+    };
+    g.lineWidth = 1;
+    for (let k = 1; k <= 4; k++) {
+      g.beginPath();
+      for (let i = 0; i < n; i++) {
+        const [x, y] = pt(i, R * k / 4);
+        i ? g.lineTo(x, y) : g.moveTo(x, y);
+      }
+      g.closePath();
+      g.strokeStyle = k === 4 ? 'rgba(255,255,255,.22)' : 'rgba(255,255,255,.10)';
+      g.stroke();
+    }
+    for (let i = 0; i < n; i++) {
+      const [x, y] = pt(i, R);
+      g.beginPath(); g.moveTo(cx, cy); g.lineTo(x, y);
+      g.strokeStyle = 'rgba(255,255,255,.09)'; g.stroke();
+    }
+    g.beginPath();
+    r.scores.forEach((v, i) => {
+      const [x, y] = pt(i, R * Math.max(0, Math.min(100, v)) / 100);
+      i ? g.lineTo(x, y) : g.moveTo(x, y);
+    });
+    g.closePath();
+    g.fillStyle = hexA(r.faction.color, 0.22);
+    g.fill();
+    g.strokeStyle = r.faction.color; g.lineWidth = 2.5; g.stroke();
+
+    g.textAlign = 'center';
+    r.scores.forEach((v, i) => {
+      const [x, y] = pt(i, R + 30);
+      g.fillStyle = 'rgba(255,255,255,.62)';
+      g.font = '600 18px "PingFang SC", "Microsoft YaHei", sans-serif';
+      g.fillText(DIMS[i].cn, x, y + 6);
+      g.fillStyle = 'rgba(255,255,255,.35)';
+      g.font = '400 14px ui-monospace, monospace';
+      g.fillText(String(v), x, y + 24);
+    });
+  }
+
+  function wrapText(g, text, x, y, maxW, lineH, maxLines) {
+    const chars = String(text).split('');
+    let line = '', lines = 0;
+    for (let i = 0; i < chars.length; i++) {
+      const test = line + chars[i];
+      if (g.measureText(test).width > maxW && line) {
+        g.fillText(line, x, y + lines * lineH);
+        line = chars[i]; lines++;
+        if (lines >= maxLines - 1) { line = test.slice(1); break; }
+      } else { line = test; }
+    }
+    if (line) g.fillText(line, x, y + lines * lineH);
+  }
+
+  function hexA(hex, a) {
+    const h = hex.replace('#', '');
+    const n = h.length === 3 ? h.split('').map(c => c + c).join('') : h;
+    const r = parseInt(n.slice(0, 2), 16), gg = parseInt(n.slice(2, 4), 16), b = parseInt(n.slice(4, 6), 16);
+    return `rgba(${r},${gg},${b},${a})`;
+  }
+
+  async function saveCard() {
+    const r = state.result;
+    if (!r) return;
+    toast('正在生成结果卡…');
+    try {
+      const cv = makeShareCard(r);
+      const blob = await new Promise(res => cv.toBlob(res, 'image/png'));
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `复联5-${r.hero.name}-${r.sim}.png`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      toast('已保存 · 去小红书发一篇');
+    } catch (e) {
+      toast('保存失败，长按图片试试');
+    }
+  }
+
+  async function copyText() {
+    const r = state.result;
+    if (!r) return;
+    const text = E.shareText(r);
+    try {
+      await navigator.clipboard.writeText(text);
+      toast('文案已复制');
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast('文案已复制'); } catch (e2) { toast('复制失败，请手动选择'); }
+      ta.remove();
+    }
+  }
+
+  let toastTimer = null;
+  function toast(msg) {
+    let el = $('.toast');
+    if (!el) {
+      document.body.insertAdjacentHTML('beforeend', '<div class="toast"></div>');
+      el = $('.toast');
+    }
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  /* ---------------- 图标 ---------------- */
+  function iconBack() { return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg>`; }
+  function iconClose() { return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>`; }
+  function iconGrid() { return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>`; }
+  function iconBolt() { return `<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>`; }
+  function bigBolt() { return `<svg width="110" height="130" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>`; }
+
+  /* ---------------- 事件 ---------------- */
+  app.addEventListener('click', e => {
+    const t = e.target.closest('[data-act]');
+    if (!t) return;
+    const act = t.dataset.act;
+    if (act === 'start') {
+      closeModal();
+      state.answers = new Array(TOTAL).fill(null);
+      state.index = 0; state.locked = false;
+      renderQuiz();
+    } else if (act === 'back') {
+      if (state.index > 0) { state.index--; renderQuiz(); } else renderHome();
+    } else if (act === 'home') {
+      renderHome();
+    } else if (act === 'opt') {
+      choose(parseInt(t.dataset.i, 10));
+    } else if (act === 'retest') {
+      closeModal();
+      state.answers = new Array(TOTAL).fill(null);
+      state.index = 0; state.locked = false;
+      renderQuiz();
+    } else if (act === 'gallery') {
+      state.filter = 'all';
+      renderGallery();
+    } else if (act === 'filter') {
+      state.filter = t.dataset.f;
+      renderGallery(true);
+    } else if (act === 'hero') {
+      openHero(t.dataset.id);
+    } else if (act === 'close-modal') {
+      if (e.target.closest('.modal-close') || e.target === t) closeModal();
+    } else if (act === 'save-card') {
+      saveCard();
+    } else if (act === 'copy') {
+      copyText();
+    }
+  });
+
+  document.addEventListener('keydown', e => {
+    if (state.screen === 'quiz' && !state.locked) {
+      const k = e.key.toLowerCase();
+      if (['a', 'b', 'c', 'd'].includes(k)) choose('abcd'.indexOf(k));
+      if (k === 'arrowleft') { if (state.index > 0) { state.index--; renderQuiz(); } }
+    }
+    if (e.key === 'Escape' && state.modal) closeModal();
+  });
+
+  // 初始
+  const DEMO = {
+    ironman: [1, 2, 0, 2, 3, 2, 1, 2, 2, 2, 0, 2, 1, 3, 0, 1, 2, 2, 1, 2, 1, 2, 1, 3, 0, 2, 1, 2, 0, 1],
+    doom: [1, 0, 3, 0, 2, 0, 2, 1, 2, 1, 3, 3, 3, 3, 0, 2, 2, 3, 1, 0, 1, 0, 3, 1, 3, 2, 3, 2, 0, 3],
+    cap: [0, 0, 1, 1, 1, 2, 0, 3, 0, 0, 2, 2, 3, 1, 3, 2, 0, 3, 2, 0, 0, 2, 0, 1, 0, 1, 0, 2, 1, 1],
+    spiderman: [3, 0, 2, 3, 3, 2, 1, 1, 0, 3, 0, 0, 1, 1, 1, 1, 0, 1, 2, 2, 2, 2, 3, 1, 1, 0, 2, 0, 1, 2]
+  };
+  const params = new URLSearchParams(location.search);
+  if (params.get('debug')) {
+    const d = document.createElement('div');
+    d.id = 'dbg';
+    d.style.cssText = 'position:fixed;bottom:0;left:0;z-index:999;font:10px monospace;color:#0f0;background:#000;padding:2px';
+    d.textContent = JSON.stringify({
+      iw: innerWidth, ih: innerHeight, cw: document.documentElement.clientWidth,
+      sw: document.documentElement.scrollWidth,
+      app: document.querySelector('.app') ? document.querySelector('.app').getBoundingClientRect().width : null,
+      dpr: devicePixelRatio
+    });
+    document.body.appendChild(d);
+  }
+  const demo = params.get('demo');
+  if (demo === 'result') {
+    const arr = DEMO[params.get('hero')] || DEMO.ironman;
+    state.answers = arr.slice();
+    state.result = E.buildResult(state.answers);
+    renderResult();
+  } else if (demo === 'share') {
+    state.answers = DEMO[params.get('hero')] || DEMO.ironman;
+    state.result = E.buildResult(state.answers);
+    const cv = makeShareCard(state.result);
+    document.body.innerHTML = '';
+    document.body.style.overflow = 'hidden';
+    cv.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;display:block';
+    document.body.appendChild(cv);
+  } else if (demo === 'quiz') {
+    state.index = Math.max(0, Math.min(TOTAL - 1, parseInt(params.get('q') || '4', 10)));
+    renderQuiz();
+  } else if (demo === 'analyze') {
+    state.answers = DEMO.ironman.slice();
+    renderAnalyzing();
+  } else if (demo === 'gallery') {
+    renderGallery();
+  } else if (demo === 'hero') {
+    renderGallery();
+    setTimeout(() => openHero(params.get('id') || 'ironman'), 60);
+  } else {
+    renderHome();
+  }
+})();
+
+</script>
+</body>
+</html>
